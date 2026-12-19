@@ -1,0 +1,264 @@
+{
+  "player": {
+    "name": "Alperen Şengün",
+    "team": "Houston Rockets",
+    "number": 28,
+    "position": "Center",
+    "nationality": "Türkiye",
+    "born": "2002-07-25",
+    "draft": "2021 NBA Draft — Round 1, Pick 16",
+    "contract": "5-year, $185M extension (signed Oct 21, 2024)",
+    "all_star": "2× NBA All-Star (2025, 2026)",
+    "triple_doubles_nba": 15
+  },
+  "last_updated": "2026-12-19",
+  "current_season": {
+    "season": "2026–27",
+    "gp": 25,
+    "gs": 25,
+    "mpg": 33.0,
+    "ppg": 22.2,
+    "rpg": 8.8,
+    "apg": 7.4,
+    "spg": 0.9,
+    "bpg": 0.8,
+    "fg_pct": 56.6,
+    "tp_pct": 40.0,
+    "ft_pct": 71.8,
+    "pts_total": 555,
+    "reb_total": 219,
+    "ast_total": 185
+  },
+  "seasons": [
+    {
+      "season": "2021–22",
+      "gp": 72,
+      "gs": 13,
+      "mpg": 20.7,
+      "ppg": 9.6,
+      "rpg": 5.5,
+      "apg": 2.6,
+      "spg": 0.8,
+      "bpg": 0.9,
+      "fg_pct": 47.4,
+      "tp_pct": 24.8,
+      "ft_pct": 71.1
+    },
+    {
+      "season": "2022–23",
+      "gp": 75,
+      "gs": 72,
+      "mpg": 28.9,
+      "ppg": 14.8,
+      "rpg": 9.0,
+      "apg": 3.9,
+      "spg": 0.9,
+      "bpg": 0.9,
+      "fg_pct": 55.3,
+      "tp_pct": 33.3,
+      "ft_pct": 71.5
+    },
+    {
+      "season": "2023–24",
+      "gp": 63,
+      "gs": 63,
+      "mpg": 32.5,
+      "ppg": 21.1,
+      "rpg": 9.4,
+      "apg": 5.0,
+      "spg": 1.2,
+      "bpg": 0.7,
+      "fg_pct": 53.7,
+      "tp_pct": 29.7,
+      "ft_pct": 69.3
+    },
+    {
+      "season": "2024–25",
+      "gp": 76,
+      "gs": 76,
+      "mpg": 31.5,
+      "ppg": 19.1,
+      "rpg": 10.3,
+      "apg": 4.9,
+      "spg": 1.1,
+      "bpg": 0.8,
+      "fg_pct": 49.6,
+      "tp_pct": 23.3,
+      "ft_pct": 69.2
+    },
+    {
+      "season": "2025–26",
+      "gp": 72,
+      "gs": 72,
+      "mpg": 33.3,
+      "ppg": 20.4,
+      "rpg": 8.9,
+      "apg": 6.2,
+      "spg": 1.2,
+      "bpg": 1.1,
+      "fg_pct": 51.9,
+      "tp_pct": 30.5,
+      "ft_pct": 69.1
+    },
+    {
+      "season": "2026–27",
+      "gp": 25,
+      "gs": 25,
+      "mpg": 33.0,
+      "ppg": 22.2,
+      "rpg": 8.8,
+      "apg": 7.4,
+      "spg": 0.9,
+      "bpg": 0.8,
+      "fg_pct": 56.6,
+      "tp_pct": 40.0,
+      "ft_pct": 71.8
+    }
+  ],
+  "records": [
+    {
+      "category": "NBA",
+      "date": "2022-12-06",
+      "title": "Youngest center to 1,000 points & 200 assists",
+      "detail": "20 yrs, 133 days old vs. 76ers (broke Brad Daugherty's 21 yrs, 153 days)."
+    },
+    {
+      "category": "NBA",
+      "date": "2023-01-16",
+      "title": "Youngest center with 30+ PTS, 15+ REB & 5+ AST",
+      "detail": "33/15/6 vs. Lakers (broke Shaquille O'Neal's 1993 record)."
+    },
+    {
+      "category": "NBA",
+      "date": "2023-01-25",
+      "title": "Youngest center with multiple triple-doubles",
+      "detail": "21/11/10 vs. Wizards for his 2nd career triple-double."
+    },
+    {
+      "category": "NBA",
+      "date": "2023-11",
+      "title": "Youngest center to 500 career assists",
+      "detail": "21 yrs, 99 days old vs. Hornets (broke Nikola Jokić's 22 yrs, 40 days)."
+    },
+    {
+      "category": "NBA",
+      "date": "2024-01-24",
+      "title": "Youngest duo with 30+ PTS & 10+ REB in a game",
+      "detail": "With Jalen Green — first pair aged 21 or younger to both hit 30/10 vs. Lakers."
+    },
+    {
+      "category": "NBA",
+      "date": "2024-03-05",
+      "title": "Youngest with 45+ PTS, 15+ REB & 5+ STL",
+      "detail": "45/16/5 at 21 yrs, 224 days vs. Spurs (youngest since steals tracked in 1973–74)."
+    },
+    {
+      "category": "NBA",
+      "date": "2024-03-06",
+      "title": "First center with 23 PTS, 19 REB & 14 AST",
+      "detail": "Single-game NBA first for a center vs. LA Clippers."
+    },
+    {
+      "category": "NBA",
+      "date": "2025-01-20",
+      "title": "Youngest center to 1,000 career assists",
+      "detail": "Reached milestone against the Detroit Pistons."
+    },
+    {
+      "category": "NBA",
+      "date": "2025–26",
+      "title": "Youngest center with 50 career 20/5/5 games",
+      "detail": "Achieved early in the 2025–26 season."
+    },
+    {
+      "category": "NBA",
+      "date": "2025-11",
+      "title": "Longest 5+ AST season-opening streak (C, ≤23)",
+      "detail": "Joined Nikola Jokić as only two centers with 5+ AST in first 11 games of a season."
+    },
+    {
+      "category": "NBA",
+      "date": "2025-11-14",
+      "title": "Youngest with 25/10/9/2/3 & 4 three-pointers",
+      "detail": "25 PTS, 10 REB, 9 AST, 2 STL, 3 BLK, 4 3PM vs. Trail Blazers."
+    },
+    {
+      "category": "NBA",
+      "date": "2026-03",
+      "title": "First with 35/10/5/3/3 & 5+ three-pointers",
+      "detail": "Also 4th player in NBA history with 35/10/5/3/3 without the 3PM filter."
+    },
+    {
+      "category": "Rockets",
+      "date": "2023-01-11",
+      "title": "Youngest Rockets triple-double",
+      "detail": "10/10/10 vs. Sacramento Kings."
+    },
+    {
+      "category": "Rockets",
+      "date": "2023-01-16",
+      "title": "Youngest Rocket with 30+ PTS & 10+ REB",
+      "detail": "Surpassed Hakeem Olajuwon's 1984 record."
+    },
+    {
+      "category": "Rockets",
+      "date": "2023-11-20",
+      "title": "Youngest Rocket to 2,000 PTS / 1,000 REB / 500 AST",
+      "detail": "Passed Rodney McCray."
+    },
+    {
+      "category": "Rockets",
+      "date": "2025-11-20",
+      "title": "First Rocket with 25/10/5 in 3 straight games",
+      "detail": "28/11/7 vs. Cleveland Cavaliers."
+    },
+    {
+      "category": "Rockets",
+      "date": "2026-11-13",
+      "title": "40/10/5 on 70%+ FG franchise club",
+      "detail": "43/12/5 (17/24 FG) vs. Jazz — joined Olajuwon & Yao Ming."
+    },
+    {
+      "category": "Rockets",
+      "date": "2026-11-26",
+      "title": "#2 all-time in Rockets triple-doubles",
+      "detail": "15th career triple-double (23/11/11 vs. Suns) passed Hakeem Olajuwon; trails only James Harden."
+    },
+    {
+      "category": "Türkiye",
+      "date": "2025-09-09",
+      "title": "Youngest EuroBasket triple-double ever",
+      "detail": "19/12/10 vs. Poland at age 23 in EuroBasket 2025 quarterfinals."
+    },
+    {
+      "category": "Türkiye",
+      "date": "2024-03-05",
+      "title": "Highest-scoring game by a Turkish NBA player",
+      "detail": "45 points vs. Spurs, breaking Mehmet Okur's 43 (2009)."
+    },
+    {
+      "category": "Türkiye",
+      "date": "2026-02-08",
+      "title": "First two-time Turkish NBA All-Star",
+      "detail": "Selected in both 2025 and 2026."
+    },
+    {
+      "category": "Türkiye",
+      "date": "2024-10-21",
+      "title": "Highest-paid Turkish athlete ever",
+      "detail": "5-year, $185M contract extension with Houston Rockets."
+    },
+    {
+      "category": "Pace",
+      "date": "2024–25",
+      "title": "4,000 PTS / 2,000 REB / 1,000 AST in ~250 games",
+      "detail": "16th player ever; 5th to add 250+ STL & 200+ BLK (with Adams, Bird, Simmons, Webber)."
+    },
+    {
+      "category": "Pace",
+      "date": "2022–23",
+      "title": "Assists/game by a center aged 20 or younger",
+      "detail": "Led all centers ≤20 in 2022–23, surpassing his own 2021–22 rookie mark."
+    }
+  ]
+}
