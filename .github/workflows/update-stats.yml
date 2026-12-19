@@ -1,0 +1,58 @@
+name: Update Alperen Sengun Stats
+
+on:
+  schedule:
+    # Daily at 08:00 UTC (11:00 TRT)
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alperen-sengun-stats-update
+  cancel-in-progress: false
+
+jobs:
+  update-stats:
+    name: Fetch, Validate & Commit Stats
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update statistics safely
+        run: python3 scripts/update_stats.py
+
+      - name: Validate updated JSON
+        run: python3 -m json.tool data/stats.json > /dev/null
+
+      - name: Commit and push only if stats changed
+        run: |
+          if git diff --quiet -- data/stats.json; then
+            echo "No changes in data/stats.json. Skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json
+          if git diff --cached --quiet; then
+            echo "Nothing staged. Skipping commit."
+            exit 0
+          fi
+
+          git commit -m "chore: auto-update Alperen Sengun stats ($(date -u +%Y-%m-%d)) [skip ci]"
+          git push origin main
