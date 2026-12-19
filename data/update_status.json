@@ -1,0 +1,14 @@
+{
+  "overall_health": "pending_first_live_run",
+  "last_attempted_update": null,
+  "last_successful_update": "2026-12-20T00:00:00Z",
+  "current_season": "2026\u201327",
+  "data_freshness": "baseline_snapshot",
+  "games_processed": 25,
+  "new_games_added": 0,
+  "sources": {
+    "espn_nba_api": "configured_pending_run",
+    "google_sports_data": "verified_baseline"
+  },
+  "last_error": null
+}
