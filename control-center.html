@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alperen Şengün Tracker — Master Control Center</title>
+  <meta name="description" content="Secure, zero-token Master Control Center for Alperen Şengün Tracker: one-click GitHub Actions orchestrator, 8 autonomous agents, live health dashboard, and daily heritage intelligence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #121216;
+      --surface-2: #18181D;
+      --crimson: #CE1141;
+      --crimson-soft: rgba(206, 17, 65, 0.14);
+      --ivory: #F5F1E8;
+      --silver: #B4B2AC;
+      --muted: #84817B;
+      --gold: #C8A96B;
+      --ok: #3EB489;
+      --warn: #E0A458;
+      --line: rgba(245, 241, 232, 0.1);
+      --line-strong: rgba(245, 241, 232, 0.22);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --max: 1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ivory); font-family: var(--sans); line-height: 1.6; }
+    a { color: var(--ivory); text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .hdr { position: sticky; top: 0; z-index: 60; background: rgba(11, 11, 13, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .hdr-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; flex-wrap: wrap; padding-block: 8px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
+    .num { color: var(--crimson); font-family: var(--mono); font-size: 0.8rem; border: 1px solid var(--crimson); padding: 2px 6px; }
+    .nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+    .nav a[aria-current="page"], .nav a:hover { color: var(--ivory); }
+    .langs { display: inline-flex; border: 1px solid var(--line-strong); padding: 2px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; padding: 4px 10px; font-family: var(--mono); font-size: 0.68rem; color: var(--silver); }
+    .lang-btn.active { background: var(--crimson); color: #fff; font-weight: 600; }
+
+    .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 80% 10%, rgba(206,17,65,0.16), transparent 45%), var(--bg); }
+    .eyebrow { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); display: block; margin-bottom: 12px; }
+    h1 { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 500; line-height: 1; margin-bottom: 14px; }
+    h1 em { color: var(--gold); font-style: italic; }
+    .lead { color: var(--silver); max-width: 64ch; margin-bottom: 24px; }
+    .master-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; background: var(--crimson); border: 1px solid var(--crimson); color: #fff; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.outline { background: transparent; border-color: var(--line-strong); color: var(--ivory); }
+    .btn.outline:hover { border-color: var(--gold); color: var(--gold); }
+    .sec-note { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-top: 14px; }
+
+    .band { padding: 54px 0; border-bottom: 1px solid var(--line); }
+    .band h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 500; margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .ctrl-card { background: var(--surface); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .ctrl-card:hover { border-color: var(--crimson); }
+    .ctrl-card h3 { font-family: var(--serif); font-size: 1.38rem; font-weight: 500; line-height: 1.15; }
+    .ctrl-card p { font-size: 0.82rem; color: var(--silver); }
+    .ctrl-link { font-family: var(--mono); font-size: 0.68rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); padding: 18px; }
+    .kpi .lbl { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+    .kpi .val { font-family: var(--serif); font-size: 1.85rem; line-height: 1.1; }
+    .kpi .sub { font-family: var(--mono); font-size: 0.66rem; color: var(--silver); margin-top: 4px; }
+
+    .agent-card { background: var(--surface); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .agent-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .agent-top strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
+    .pill { padding: 2px 8px; font-family: var(--mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--ok); color: var(--ok); }
+    .pill.warn { border-color: var(--warn); color: var(--warn); }
+    .pill.fail { border-color: var(--crimson); color: #ff8fa8; background: var(--crimson-soft); }
+    .agent-role { font-family: var(--mono); font-size: 0.64rem; color: var(--gold); }
+    .agent-sum { font-size: 0.85rem; color: var(--silver); }
+    .wf-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); margin-top: 12px; }
+    .wf-table th, .wf-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.85rem; }
+    .wf-table th { font-family: var(--mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); background: var(--surface-2); }
+    .wf-table a { color: var(--gold); font-family: var(--mono); font-size: 0.72rem; }
+    footer { padding: 36px 0; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 980px) { .grid-4, .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .grid-4, .grid-2, .kpi-row { grid-template-columns: 1fr; } .wf-table { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="container hdr-inner">
+      <a class="brand" href="./index.html"><span class="num">#28</span><span>ALPEREN ŞENGÜN</span></a>
+      <nav class="nav" aria-label="Control Center navigation">
+        <a href="./index.html" data-i18n="nav_dash">Dashboard</a>
+        <a href="./heritage.html" data-i18n="nav_her">Heritage</a>
+        <a href="./humanity.html" data-i18n="nav_hum">Humanity</a>
+        <a href="./status.html" data-i18n="nav_sts">Status</a>
+        <a href="./control-center.html" aria-current="page" data-i18n="nav_cc">Control Center</a>
+        <div class="langs" role="group" aria-label="Language selector">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="eye">Master Control Center · Zero-Token Protected Architecture</span>
+        <h1 data-i18n="title" data-html="true">Autonomous <em>Command Deck.</em></h1>
+        <p class="lead" data-i18n="lead">Launch scheduled GitHub Actions safely using GitHub's native authenticated UI (zero client-side tokens or exposed API keys). Monitor all 8 autonomous agents, live health, and daily heritage discoveries.</p>
+        <div class="master-bar">
+          <button id="runAllBtn" class="btn" type="button" data-i18n="run_all">Run All Workflows →</button>
+          <a class="btn outline" href="https://github.com/FenerHotspur/alperen-sengun-tracker/actions" target="_blank" rel="noopener noreferrer" data-i18n="open_logs">Live Actions Logs ↗</a>
+          <a class="btn outline" href="https://github.com/FenerHotspur/alperen-sengun-tracker/issues" target="_blank" rel="noopener noreferrer" data-i18n="open_issues">Maintenance Issues ↗</a>
+        </div>
+        <p class="sec-note" data-i18n="sec_note">Security boundary: Browser clicks open GitHub's protected workflow_dispatch page after confirmation so your GitHub session authorizes execution. Zero secrets live in client-side JS.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2 data-i18n="kpi_head">Live Ecosystem Telemetry</h2>
+        <div class="kpi-row">
+          <div class="kpi"><span class="lbl" data-i18n="k1">Workflow Health</span><div class="val" id="kHealth">—</div><div class="sub" id="sHealth">—</div></div>
+          <div class="kpi"><span class="lbl" data-i18n="k2">Last Update</span><div class="val" id="kUpdate">—</div><div class="sub" id="sUpdate">—</div></div>
+          <div class="kpi"><span class="lbl" data-i18n="k3">Agents Operational</span><div class="val" id="kAgents">—</div><div class="sub" id="sAgents">8/8 free GitHub-native</div></div>
+          <div class="kpi"><span class="lbl" data-i18n="k4">Daily Discovery</span><div class="val" id="kLegend" style="font-size:1.35rem;">—</div><div class="sub" id="sLegend">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2 data-i18n="ctrl_head">Individual Controls</h2>
+        <div class="grid-4" id="controlsGrid"></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2 data-i18n="ag_head">8 Autonomous Agents</h2>
+        <div class="grid-2" id="agentsGrid"></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2 data-i18n="wf_head">Scheduled Workflows</h2>
+        <table class="wf-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_wf">Workflow</th>
+              <th data-i18n="th_sch">Schedule (UTC)</th>
+              <th data-i18n="th_log">Actions Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Master Autonomous Orchestrator</td><td>Manual (`workflow_dispatch`)</td><td><a href="https://github.com/FenerHotspur/alperen-sengun-tracker/actions/workflows/master-orchestrator.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+            <tr><td>Update Alperen Sengun Stats</td><td>Daily `08:00`</td><td><a href="https://github.com/FenerHotspur/alperen-sengun-tracker/actions/workflows/update-stats.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+            <tr><td>Daily Autonomous Maintenance</td><td>Daily `09:15`</td><td><a href="https://github.com/FenerHotspur/alperen-sengun-tracker/actions/workflows/daily-maintenance.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+            <tr><td>Validate Heritage Archive</td><td>Weekly Mon `06:30` + Push</td><td><a href="https://github.com/FenerHotspur/alperen-sengun-tracker/actions/workflows/validate-heritage.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+            <tr><td>Weekly &amp; Monthly Repository Audit</td><td>Mon `07:00` / 1st `07:30`</td><td><a href="https://github.com/FenerHotspur/alperen-sengun-tracker/actions/workflows/weekly-monthly-audit.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span data-i18n="ft">Alperen Şengün Tracker · Master Control Center (Zero Paid APIs · Zero Exposed Tokens)</span>
+    <span><a href="./status.html" data-i18n="nav_sts">Status</a> · <a href="./humanity.html" data-i18n="nav_hum">Humanity</a> · <a href="./heritage.html" data-i18n="nav_her">Heritage</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      const WF_BASE = "https://github.com/FenerHotspur/alperen-sengun-tracker/actions/workflows/master-orchestrator.yml";
+      const CONTROLS = [
+        { op: "all", en: "Update Everything", tr: "Her Şeyi Güncelle", desc_en: "Runs validation, digest, health audit, rollback check & all 8 agents.", desc_tr: "Doğrulama, özet, sağlık testi, geri alma ve 8 ajanı çalıştırır." },
+        { op: "research", en: "Run Data Research", tr: "Veri Araştırması", desc_en: "Refreshes daily verified legend & history digest from archives.", desc_tr: "Arşivlerden doğrulanmış günlük efsane ve tarih özetini yeniler." },
+        { op: "verify", en: "Run Content Verification", tr: "İçerik Doğrulama", desc_en: "Audits HTTPS sources, unique IDs & 9-collection integrity.", desc_tr: "HTTPS kaynakları, benzersiz ID ve 9 koleksiyon bütünlüğünü denetler." },
+        { op: "tests", en: "Run Website Tests", tr: "Site Testlerini Çalıştır", desc_en: "Probes live pages, checks JSON schemas & relative links.", desc_tr: "Canlı sayfaları, JSON şemalarını ve bağlantıları kontrol eder." },
+        { op: "security", en: "Run Security Audit", tr: "Güvenlik Denetimi", desc_en: "Scans HTML/JS/Python for exposed tokens & permission scopes.", desc_tr: "HTML/JS/Python dosyalarında gizli anahtar ve izinleri tarar." },
+        { op: "repair", en: "Run Self-Repair", tr: "Kendi Kendine Onarım", desc_en: "Updates SHA-256 manifest & simulates corruption rollback.", desc_tr: "SHA-256 özetini günceller ve bozulma geri alma testini çalıştırır." },
+        { op: "agents", en: "Run AI Agents", tr: "Otonom Ajanları Çalıştır", desc_en: "Executes all 8 specialized roles & updates agent_activity.json.", desc_tr: "8 uzman ajanı çalıştırır ve agent_activity.json dosyasını günceller." },
+        { op: "report", en: "Generate Daily Report", tr: "Günlük Rapor Üret", desc_en: "Updates HEALTH_STATUS.json, MAINTENANCE_LOG.md & artifacts.", desc_tr: "HEALTH_STATUS.json ve MAINTENANCE_LOG.md raporlarını üretir." }
+      ];
+
+      const I18N = {
+        en: {
+          nav_dash: "Dashboard", nav_her: "Heritage", nav_hum: "Humanity", nav_sts: "Status", nav_cc: "Control Center",
+          eye: "Master Control Center · Zero-Token Protected Architecture",
+          title: "Autonomous <em>Command Deck.</em>",
+          lead: "Launch scheduled GitHub Actions safely using GitHub's native authenticated UI (zero client-side tokens or exposed API keys). Monitor all 8 autonomous agents, live health, and daily heritage discoveries.",
+          run_all: "Run All Workflows →", open_logs: "Live Actions Logs ↗", open_issues: "Maintenance Issues ↗",
+          sec_note: "Security boundary: Browser clicks open GitHub's protected workflow_dispatch page after confirmation so your GitHub session authorizes execution. Zero secrets live in client-side JS.",
+          kpi_head: "Live Ecosystem Telemetry", k1: "Workflow Health", k2: "Last Update", k3: "Agents Operational", k4: "Daily Discovery",
+          ctrl_head: "Individual Controls", ag_head: "8 Autonomous Agents", wf_head: "Scheduled Workflows",
+          th_wf: "Workflow", th_sch: "Schedule (UTC)", th_log: "Actions Link",
+          ft: "Alperen Şengün Tracker · Master Control Center (Zero Paid APIs · Zero Exposed Tokens)",
+          confirm_all: "Open GitHub Actions to run Master Autonomous Orchestrator (operation: all)?"
+        },
+        tr: {
+          nav_dash: "Pano", nav_her: "Miras", nav_hum: "İnsanlık Arşivi", nav_sts: "Durum", nav_cc: "Kontrol Merkezi",
+          eye: "Ana Kontrol Merkezi · Sıfır Token Korumalı Mimari",
+          title: "Otonom <em>Komuta Merkezi.</em>",
+          lead: "Zamanlanmış GitHub Actions iş akışlarını GitHub'ın kimlik doğrulamalı arayüzüyle güvenle başlatın (istemci tarafında sıfır token). 8 otonom ajanı, canlı sağlığı ve günlük miras keşiflerini izleyin.",
+          run_all: "Tüm İş Akışlarını Çalıştır →", open_logs: "Canlı Actions Kayıtları ↗", open_issues: "Bakım Kayıtları ↗",
+          sec_note: "Güvenlik sınırı: Onay sonrası GitHub'ın korumalı workflow_dispatch sayfası açılır; çalıştırmayı kendi GitHub oturumunuz yetkilendirir. Tarayıcıda hiçbir gizli anahtar tutulmaz.",
+          kpi_head: "Canlı Ekosistem Telemetrisi", k1: "İş Akışı Sağlığı", k2: "Son Güncelleme", k3: "Aktif Ajanlar", k4: "Günlük Keşif",
+          ctrl_head: "Tekil Kontroller", ag_head: "8 Otonom Ajan", wf_head: "Zamanlanmış İş Akışları",
+          th_wf: "İş Akışı", th_sch: "Takvim (UTC)", th_log: "Actions Bağlantısı",
+          ft: "Alperen Şengün Tracker · Ana Kontrol Merkezi (Ücretsiz · Sıfır Açık Token)",
+          confirm_all: "Master Autonomous Orchestrator (all) iş akışını açmak için GitHub Actions'a yönlendirilsin mi?"
+        }
+      };
+
+      const urlLang = new URLSearchParams(location.search).get("lang");
+      let lang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem("as_lang") || "en");
+      if (lang !== "tr" && lang !== "en") lang = "en";
+      let statusData = null, digestData = null, agentData = null;
+
+      function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]); }
+
+      function render() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const k = el.getAttribute("data-i18n");
+          const val = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+          if (el.getAttribute("data-html") === "true") el.innerHTML = val; else el.textContent = val;
+        });
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+        document.getElementById("controlsGrid").innerHTML = CONTROLS.map(c => `
+          <div class="ctrl-card">
+            <div>
+              <h3>${esc(lang === "tr" ? c.tr : c.en)}</h3>
+              <p>${esc(lang === "tr" ? c.desc_tr : c.desc_en)}</p>
+            </div>
+            <a class="ctrl-link" href="${WF_BASE}" target="_blank" rel="noopener noreferrer">Dispatch (${esc(c.op)}) ↗</a>
+          </div>
+        `).join("");
+
+        if (statusData) {
+          document.getElementById("kHealth").textContent = (statusData.overall_status || "unknown").toUpperCase();
+          document.getElementById("sHealth").textContent = "issues: " + (statusData.issue_count ?? 0);
+          document.getElementById("kUpdate").textContent = (statusData.generated_at || "—").slice(0, 10);
+          document.getElementById("sUpdate").textContent = "stats: " + ((statusData.data_integrity || {}).stats_updated || "—");
+        }
+        if (digestData && digestData.forgotten_legend_of_the_day) {
+          const fl = digestData.forgotten_legend_of_the_day;
+          document.getElementById("kLegend").textContent = fl.name;
+          document.getElementById("sLegend").textContent = fl.period;
+        }
+        if (agentData) {
+          document.getElementById("kAgents").textContent = agentData.operational_free_count + " / " + agentData.agent_count;
+          document.getElementById("agentsGrid").innerHTML = (agentData.agents || []).map(a => `
+            <article class="agent-card">
+              <div class="agent-top">
+                <strong>${esc(a.name)}</strong>
+                <span class="pill ${a.status === 'pass' ? '' : (a.status === 'warn' ? 'warn' : 'fail')}">${esc(a.status)}</span>
+              </div>
+              <div class="agent-role">${esc(a.role)} · ${esc(a.execution_mode)}</div>
+              <p class="agent-sum">${esc(a.summary)}</p>
+            </article>
+          `).join("");
+        }
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        try { localStorage.setItem("as_lang", lang); } catch (_) {}
+        render();
+      }));
+
+      let busy = false;
+      document.getElementById("runAllBtn").addEventListener("click", function () {
+        if (busy) return;
+        const msg = (I18N[lang] && I18N[lang].confirm_all) || I18N.en.confirm_all;
+        if (!window.confirm(msg)) return;
+        busy = true;
+        this.disabled = true;
+        window.open(WF_BASE, "_blank", "noopener,noreferrer");
+        setTimeout(() => { busy = false; this.disabled = false; }, 3000);
+      });
+
+      render();
+      Promise.all([
+        fetch("./HEALTH_STATUS.json").then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch("./data/daily_digest.json").then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch("./data/agent_activity.json").then(r => r.ok ? r.json() : null).catch(() => null)
+      ]).then(([st, dg, ag]) => {
+        statusData = st; digestData = dg; agentData = ag;
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
