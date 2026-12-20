@@ -397,7 +397,7 @@
       };
 
       const urlLang = new URLSearchParams(window.location.search).get("lang");
-      let lang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem("alperen_lang") || "en");
+      let lang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem("as_lang") || "en");
       if (lang !== "tr" && lang !== "en") lang = "en";
 
       let archiveData = null;
@@ -614,7 +614,7 @@
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           lang = btn.getAttribute("data-lang");
-          localStorage.setItem("alperen_lang", lang);
+          try { localStorage.setItem("as_lang", lang); } catch (_) {}
           renderAll();
         });
       });
