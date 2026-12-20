@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T20:14:07Z",
+  "generated_at": "2026-12-20T22:28:57Z",
   "mode": "daily",
   "overall_status": "healthy",
   "site_url": "https://fenerhotspur.github.io/alperen-sengun-tracker/",
@@ -13,7 +13,7 @@
   },
   "html_integrity": {
     "pages_checked": 4,
-    "relative_refs_checked": 16
+    "relative_refs_checked": 20
   },
   "live_checks": {
     "index.html": 200,
@@ -22,5 +22,5 @@
   },
   "issue_count": 0,
   "issues": [],
-  "last_successful_maintenance": "2026-12-20T20:14:07Z"
+  "last_successful_maintenance": "2026-12-20T22:28:57Z"
 }
