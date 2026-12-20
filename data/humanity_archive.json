@@ -1,0 +1,458 @@
+{
+  "updated_at": "2026-12-20T19:52:00Z",
+  "philosophy": "No contribution to basketball history is too small to deserve recognition.",
+  "source_policy": "All facts are sourced from Naismith Memorial Basketball Hall of Fame, FIBA, NBA, official club archives, and Basketball Reference. No fabricated quotes, statistics, or AI archival portraits are used.",
+  "collections": [
+    {
+      "id": "forgotten-legends",
+      "en": "Forgotten Legends",
+      "tr": "Unutulmuş Efsaneler"
+    },
+    {
+      "id": "unsung-heroes",
+      "en": "The Unsung Heroes",
+      "tr": "Görünmez Kahramanlar"
+    },
+    {
+      "id": "before-their-time",
+      "en": "Before Their Time",
+      "tr": "Zamanının Ötesindekiler"
+    },
+    {
+      "id": "beyond-nba",
+      "en": "Beyond the NBA",
+      "tr": "NBA'nın Ötesinde"
+    },
+    {
+      "id": "architects",
+      "en": "The Architects of Basketball",
+      "tr": "Basketbolun Mimarları"
+    },
+    {
+      "id": "behind-the-game",
+      "en": "The People Behind the Game",
+      "tr": "Oyunun Arkasındaki İnsanlar"
+    },
+    {
+      "id": "international",
+      "en": "International Basketball Heritage",
+      "tr": "Uluslararası Basketbol Mirası"
+    },
+    {
+      "id": "womens-pioneers",
+      "en": "Women's Basketball Pioneers",
+      "tr": "Kadın Basketbolunun Öncüleri"
+    },
+    {
+      "id": "memorial",
+      "en": "Basketball Memorial Archive",
+      "tr": "Basketbol Anma Arşivi"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "earl-lloyd",
+      "name": "Earl Lloyd",
+      "collection": "forgotten-legends",
+      "period": "1950–1960",
+      "teams": "Washington Capitols, Syracuse Nationals, Detroit Pistons",
+      "role": "Forward · Pioneer",
+      "monogram": "EL",
+      "achievements_en": "First African American to play in an NBA game (October 31, 1950); 1955 NBA Champion; Naismith Memorial Basketball Hall of Fame (2003).",
+      "achievements_tr": "NBA maçında forma giyen ilk Afrikalı-Amerikalı oyuncu (31 Ekim 1950); 1955 NBA Şampiyonu; Hall of Fame (2003).",
+      "facts_en": [
+        "Played his historic debut for the Washington Capitols against the Rochester Royals on October 31, 1950.",
+        "Drafted in the 9th round out of West Virginia State University.",
+        "Later became the first African American assistant coach in NBA history (Detroit Pistons, 1968)."
+      ],
+      "facts_tr": [
+        "Tarihi ilk NBA maçına 31 Ekim 1950'de Washington Capitols formasıyla Rochester Royals karşısında çıktı.",
+        "West Virginia State University'den 9. turda draft edildi.",
+        "1968'de Detroit Pistons'ta NBA tarihinin ilk Afrikalı-Amerikalı yardımcı antrenörü oldu."
+      ],
+      "why_en": "Often overshadowed by later icons, Lloyd opened the NBA floor to generations of players while carrying himself with quiet dignity through intense discrimination.",
+      "why_tr": "Sonraki yıldızların gölgesinde kalsa da Lloyd, yoğun ayrımcılığa karşı sakin onuruyla NBA sahasının kapılarını nesillere açtı.",
+      "influence_en": "Integrated professional basketball and paved the way for diverse coaching leadership.",
+      "influence_tr": "Profesyonel basketbolda bütünleşmeyi ve antrenörlükte çeşitliliğin yolunu açtı.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/earl-lloyd/"
+    },
+    {
+      "id": "oscar-schmidt",
+      "name": "Oscar Schmidt",
+      "collection": "beyond-nba",
+      "period": "1974–2003",
+      "teams": "Palmeiras, Sírio, Caserta, Pavia, Flamengo · Brazil",
+      "role": "Forward · Scorer",
+      "monogram": "OS",
+      "achievements_en": "Scored 49,737 career points (unofficial all-time record across club and national play); 5× Olympian; FIBA & Naismith Hall of Fame.",
+      "achievements_tr": "Kulüp ve milli takım toplamında 49.737 kariyer sayısı; 5 kez Olimpiyat oyuncusu; FIBA ve Naismith Hall of Fame.",
+      "facts_en": [
+        "Drafted by the New Jersey Nets in 1984 but declined the NBA to remain eligible for Brazil's national team under pre-1989 FIBA rules.",
+        "Averaged 42.3 points per game at the 1988 Seoul Olympics.",
+        "Inducted into the Naismith Memorial Basketball Hall of Fame in 2013 without playing a single NBA game."
+      ],
+      "facts_tr": [
+        "1984'te draft edilmesine rağmen 1989 öncesi FIBA kuralları gereği Brezilya Milli Takımı'nda oynayabilmek için NBA'yı reddetti.",
+        "1988 Seul Olimpiyatları'nda 42.3 sayı ortalaması tutturdu.",
+        "Tek bir NBA maçına çıkmadan 2013'te Naismith Hall of Fame'e seçildi."
+      ],
+      "why_en": "Proof that basketball greatness is global and never measured solely by NBA box scores.",
+      "why_tr": "Basketbol büyüklüğünün küresel olduğunun ve yalnızca NBA istatistikleriyle ölçülemeyeceğinin kanıtı.",
+      "influence_en": "Globalized high-volume perimeter shooting and inspired generations of international scorers.",
+      "influence_tr": "Yüksek hacimli dış şut kültürünü küreselleştirdi ve uluslararası skorerlere ilham verdi.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/oscar-schmidt/"
+    },
+    {
+      "id": "drazen-petrovic",
+      "name": "Dražen Petrović",
+      "collection": "memorial",
+      "period": "1979–1993",
+      "teams": "Šibenka, Cibona, Real Madrid, Trail Blazers, Nets · Croatia",
+      "role": "Shooting Guard",
+      "monogram": "DP",
+      "achievements_en": "2× EuroLeague Champion, 1992 Olympic Silver, 1993 All-NBA Third Team, Naismith & FIBA Hall of Fame.",
+      "achievements_tr": "2× EuroLeague Şampiyonu, 1992 Olimpiyat Gümüşü, 1993 All-NBA Üçüncü Beş, Naismith & FIBA Hall of Fame.",
+      "facts_en": [
+        "Known as 'Basketball Mozart' for his relentless work ethic and fearless shot-making.",
+        "Shot 44.9% from three-point range in his final NBA season (1992–93).",
+        "Tragically passed away in a car accident in Germany in June 1993 at age 28."
+      ],
+      "facts_tr": [
+        "Bitmeyen çalışma disiplini ve cesur şutörlüğüyle 'Basketbolun Mozart'ı' olarak anıldı.",
+        "Son NBA sezonunda (1992–93) yüzde 44.9 üçlük isabeti yakaladı.",
+        "Haziran 1993'te henüz 28 yaşındayken Almanya'da trafik kazasında hayatını kaybetti."
+      ],
+      "why_en": "Petrović broke down the psychological barrier facing European guards entering the NBA.",
+      "why_tr": "Avrupalı kısalara karşı NBA'deki önyargı duvarını yıkan öncü oldu.",
+      "influence_en": "Direct cultural bridge to modern European NBA superstars.",
+      "influence_tr": "Günümüzün Avrupalı NBA yıldızlarına uzanan en güçlü kültürel köprü.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/drazen-petrovic/"
+    },
+    {
+      "id": "lusia-harris",
+      "name": "Lusia Harris",
+      "collection": "womens-pioneers",
+      "period": "1973–1980",
+      "teams": "Delta State University · USA Women's National Team",
+      "role": "Center · Pioneer",
+      "monogram": "LH",
+      "achievements_en": "First woman to score in Olympic basketball history (1976); only woman ever officially drafted by an NBA team (1977, New Orleans Jazz); Hall of Fame (1992).",
+      "achievements_tr": "Olimpiyat kadınlar basketbolunda ilk sayıyı atan oyuncu (1976); NBA tarafından resmen draft edilen tek kadın (1977); Hall of Fame (1992).",
+      "facts_en": [
+        "Led Delta State to three consecutive AIAW national championships (1975–1977).",
+        "Scored the first points in Olympic women's basketball history in Montreal (1976), earning a silver medal.",
+        "Became the first Black woman inducted into the Naismith Memorial Basketball Hall of Fame (1992)."
+      ],
+      "facts_tr": [
+        "Delta State'i üst üste üç ulusal şampiyonluğa taşıdı (1975–1977).",
+        "1976 Montreal Olimpiyatları'nda kadın basketbol tarihinin ilk sayısını kaydetti.",
+        "1992'de Naismith Hall of Fame'e giren ilk Siyahi kadın oldu."
+      ],
+      "why_en": "A monumental pioneer whose dominance in the paint helped establish modern women's basketball globally.",
+      "why_tr": "Boyalı alandaki hâkimiyetiyle modern kadın basketbolunun küresel temellerini atan anıtsal bir öncü.",
+      "influence_en": "Shaped the visibility and athletic standard of women's Olympic and professional basketball.",
+      "influence_tr": "Kadın Olimpiyat ve profesyonel basketbolunun görünürlüğünü ve atletik standardını belirledi.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/lusia-harris/"
+    },
+    {
+      "id": "senda-berenson",
+      "name": "Senda Berenson Abbott",
+      "collection": "womens-pioneers",
+      "period": "1892–1917",
+      "teams": "Smith College",
+      "role": "Educator · Architect",
+      "monogram": "SB",
+      "achievements_en": "Adapted James Naismith's rules for women in 1892; organized the first women's collegiate basketball game (1893); Hall of Fame (1985).",
+      "achievements_tr": "1892'de James Naismith'in kurallarını kadınlara uyarladı; ilk üniversitelerarası kadın maçını düzenledi (1893); Hall of Fame (1985).",
+      "facts_en": [
+        "Introduced women's basketball at Smith College just months after the sport was invented.",
+        "Edited the first official Women's Basketball Guide published in 1899.",
+        "Advocated for physical education and teamwork for women when competitive sport was heavily restricted."
+      ],
+      "facts_tr": [
+        "Sporun icadından sadece aylar sonra Smith College'da kadın basketbolunu başlattı.",
+        "1899'da yayımlanan ilk resmî Kadın Basketbol Rehberi'ni hazırladı.",
+        "Rekabetçi sporun kısıtlandığı dönemde kadınlar için beden eğitimi ve takım oyununu savundu."
+      ],
+      "why_en": "Without Senda Berenson, half of the global basketball community would have waited decades to step onto the court.",
+      "why_tr": "Senda Berenson olmasaydı, küresel basketbol ailesinin yarısı sahaya çıkmak için onlarca yıl daha beklerdi.",
+      "influence_en": "Direct founder of organized women's basketball worldwide.",
+      "influence_tr": "Dünya genelindeki organize kadın basketbolunun doğrudan kurucusu.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/senda-berenson-abbott/"
+    },
+    {
+      "id": "james-naismith",
+      "name": "James Naismith",
+      "collection": "architects",
+      "period": "1891–1939",
+      "teams": "Springfield YMCA · University of Kansas",
+      "role": "Inventor · Educator",
+      "monogram": "JN",
+      "achievements_en": "Invented basketball in December 1891 with 13 original rules and two peach baskets; first basketball coach at the University of Kansas.",
+      "achievements_tr": "Aralık 1891'de 13 özgün kural ve iki şeftali sepetiyle basketbolu icat etti; Kansas Üniversitesi'nin ilk basketbol koçu.",
+      "facts_en": [
+        "Created the game indoors in Springfield, Massachusetts to keep students active during harsh New England winters.",
+        "Designed the rules to emphasize passing, agility, and sportsmanship rather than brute tackling.",
+        "Lived to witness basketball's debut as an official Olympic sport at Berlin 1936."
+      ],
+      "facts_tr": [
+        "Sert kış aylarında öğrencileri aktif tutmak için oyunu Springfield, Massachusetts'te kapalı salonda tasarladı.",
+        "Kuralları kaba kuvvet yerine pas, çeviklik ve centilmenlik üzerine kurdu.",
+        "1936 Berlin'de basketbolun resmî Olimpiyat sporu oluşuna bizzat tanıklık etti."
+      ],
+      "why_en": "Every passing lane, pick-and-roll, and buzzer-beater traces back to one teacher solving a winter classroom problem.",
+      "why_tr": "Bugünkü her pas koridoru, ikili oyun ve son saniye basketi bir öğretmenin kış çözümüyle başladı.",
+      "influence_en": "Originator of the sport's passing-first, non-contact DNA.",
+      "influence_tr": "Sporun pas odaklı, temassız strateji DNA'sının kurucusu.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/james-naismith/"
+    },
+    {
+      "id": "tex-winter",
+      "name": "Tex Winter",
+      "collection": "architects",
+      "period": "1947–2008",
+      "teams": "Kansas State, Rockets, Bulls, Lakers",
+      "role": "Coach · Strategist",
+      "monogram": "TW",
+      "achievements_en": "Architect of the Triangle Offense; contributed to 9 NBA championships (6 with Bulls, 3 with Lakers); Hall of Fame (2011).",
+      "achievements_tr": "Üçgen Hücum (Triangle Offense) mimarı; 9 NBA şampiyonluğuna katkı (6 Bulls, 3 Lakers); Hall of Fame (2011).",
+      "facts_en": [
+        "Wrote 'The Triple-Post Offense' in 1962, formalizing spacing, cuts, and read-and-react principles.",
+        "Served as assistant coach in Houston during the 1970s before mentoring Phil Jackson's championship staffs.",
+        "Insisted every player understand all five positions and pass willingly."
+      ],
+      "facts_tr": [
+        "1962'de yayımladığı 'The Triple-Post Offense' kitabıyla alan paylaşımı, kesme ve oku-tepki ver ilkelerini sistemleştirdi.",
+        "Phil Jackson'ın şampiyon ekiplerinden önce 1970'lerde Houston'da yardımcı antrenörlük yaptı.",
+        "Her oyuncunun beş pozisyonu da anlamasında ve paylaşımcı pas oyununda ısrar etti."
+      ],
+      "why_en": "The modern read-and-react offense, split-action, and high-post hub owe a profound debt to Tex Winter's geometry.",
+      "why_tr": "Modern oku-tepki ver hücumu, split-action ve yüksek post merkezi oyunları Tex Winter'ın geometrisine çok şey borçludur.",
+      "influence_en": "Tactical foundation behind modern ball-movement and high-post playmaking.",
+      "influence_tr": "Modern top paylaşımı ve yüksek post oyun kuruculuğunun taktik temeli.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/tex-winter/"
+    },
+    {
+      "id": "boris-stankovic",
+      "name": "Borislav Stanković",
+      "collection": "behind-the-game",
+      "period": "1946–2002",
+      "teams": "FIBA Secretary General (1976–2002) · Yugoslavia",
+      "role": "Administrator · Builder",
+      "monogram": "BS",
+      "achievements_en": "Led FIBA for 26 years; helped introduce the three-point line internationally (1984) and open Olympic basketball to NBA players (1992).",
+      "achievements_tr": "26 yıl FIBA Genel Sekreteri; üç sayı çizgisinin uluslararası kabulüne (1984) ve NBA oyuncularının Olimpiyatlara katılımına (1992) öncülük etti.",
+      "facts_en": [
+        "Previously played for and coached Red Star Belgrade and Oransoda Cantù before moving into administration.",
+        "Championed the unity of global basketball rules between FIBA and the NBA.",
+        "Inducted into the Naismith Hall of Fame (1991) and FIBA Hall of Fame (2007)."
+      ],
+      "facts_tr": [
+        "Yöneticilikten önce Kızılyıldız ve Cantù'da oyunculuk ve başantrenörlük yaptı.",
+        "FIBA ile NBA arasındaki küresel kural bütünlüğünü savundu.",
+        "1991'de Naismith, 2007'de FIBA Hall of Fame'e girdi."
+      ],
+      "why_en": "The modern international game — where players from Türkiye, Serbia, France, and the US share one stage — was built behind the scenes by administrators like Stanković.",
+      "why_tr": "Türkiye, Sırbistan, Fransa ve ABD'den oyuncuların aynı sahneyi paylaştığı modern küresel oyun Stanković gibi yöneticilerin eseridir.",
+      "influence_en": "Unified international competition and elevated FIBA basketball globally.",
+      "influence_tr": "Uluslararası turnuvaları birleştirdi ve FIBA basketbolunu küresel ölçeğe taşıdı.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/borislav-stankovic/"
+    },
+    {
+      "id": "bobby-jones",
+      "name": "Bobby Jones",
+      "collection": "unsung-heroes",
+      "period": "1974–1986",
+      "teams": "Denver Nuggets, Philadelphia 76ers",
+      "role": "Forward · Defender",
+      "monogram": "BJ",
+      "achievements_en": "1983 NBA Champion, 1983 Sixth Man of the Year, 10× All-Defensive selection, 4× All-Star, Hall of Fame (2019).",
+      "achievements_tr": "1983 NBA Şampiyonu, 1983 Yılın Altıncı Adamı, 10× En İyi Savunma Beşi, 4× All-Star, Hall of Fame (2019).",
+      "facts_en": [
+        "Known as the 'Secretary of Defense' for his relentless anticipation, discipline, and rare fouling.",
+        "Accepted a bench role voluntarily on the 1983 championship 76ers to maximize team balance.",
+        "Donated significant time and earnings to youth and charity initiatives throughout his career."
+      ],
+      "facts_tr": [
+        "Kusursuz sezgisi, disiplini ve az faul yapmasıyla 'Savunma Bakanı' olarak anıldı.",
+        "1983 şampiyonu 76ers'ta takım dengesi için yedek rolünü gönüllü kabul etti.",
+        "Kariyeri boyunca gençlik ve yardım projelerine büyük destek verdi."
+      ],
+      "why_en": "Winning teams are rarely built by scorers alone — Bobby Jones embodied selfless defense and humility.",
+      "why_tr": "Şampiyon takımlar yalnızca skorerlerle kurulmaz; Bobby Jones özverili savunmanın ve alçakgönüllülüğün simgesiydi.",
+      "influence_en": "Blueprint for elite glue guys and defensive specialists in modern basketball.",
+      "influence_tr": "Modern basketboldaki elit tamamlayıcı ve savunma uzmanı rolünün şablonu.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/bobby-jones/"
+    },
+    {
+      "id": "george-mikan",
+      "name": "George Mikan",
+      "collection": "before-their-time",
+      "period": "1946–1956",
+      "teams": "Chicago American Gears, Minneapolis Lakers",
+      "role": "Center · Pioneer",
+      "monogram": "GM",
+      "achievements_en": "5× BAA/NBA Champion, 3× Scoring Champion, basketball's first true dominant big man; Hall of Fame (1959).",
+      "achievements_tr": "5× BAA/NBA Şampiyonu, 3× Sayı Kralı, basketbolun ilk gerçek dominant uzunu; Hall of Fame (1959).",
+      "facts_en": [
+        "Prompted major rule changes including widening the lane from 6 to 12 feet and introducing goaltending.",
+        "Developed the famous 'Mikan Drill' for ambidextrous footwork and touch around the rim — still practiced today.",
+        "Later served as commissioner of the ABA and helped introduce the red-white-and-blue ball and three-point line."
+      ],
+      "facts_tr": [
+        "Boyalı alanın genişletilmesi ve goaltending kuralı gibi temel değişikliklere neden oldu.",
+        "Bugün hâlâ çalışılan çift elli ayak ve dokunuş egzersizi 'Mikan Drill'i geliştirdi.",
+        "ABA komiseri olarak üç sayı çizgisinin ve modern basketbolun gelişimine öncülük etti."
+      ],
+      "why_en": "Long before modern footwork training videos, Mikan literally wrote the drill every post player still learns first.",
+      "why_tr": "Modern antrenman videolarından çok önce Mikan, bugün her uzunun ilk öğrendiği egzersizi yarattı.",
+      "influence_en": "Foundational post footwork, touch, and rule evolution of the center position.",
+      "influence_tr": "Pivot pozisyonunun temel ayak oyunları, dokunuşu ve kural evriminin kaynağı.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/george-mikan/"
+    },
+    {
+      "id": "nevriye-yilmaz",
+      "name": "Naile İvegin & Nevriye Yılmaz",
+      "collection": "international",
+      "period": "1997–2016",
+      "teams": "Galatasaray, Fenerbahçe · Türkiye Women's National Team",
+      "role": "Centers / Forwards · National Pioneers",
+      "monogram": "NY",
+      "achievements_en": "Nevriye Yılmaz: EuroLeague Women Champion (2014), 2× EuroBasket medalist (Silver 2011, Bronze 2013), 2× Olympian with Türkiye.",
+      "achievements_tr": "Nevriye Yılmaz: EuroLeague Kadınlar Şampiyonu (2014), 2× EuroBasket madalyası (Gümüş 2011, Bronz 2013), 2× Olimpiyat oyuncusu.",
+      "facts_en": [
+        "Anchored Türkiye's historic women's basketball rise to the 2012 London and 2016 Rio Olympic quarterfinals.",
+        "Combined post skill, rebounding toughness, and leadership across Istanbul's biggest European rivalries.",
+        "Helped inspire a nationwide wave of youth participation in Turkish women's basketball."
+      ],
+      "facts_tr": [
+        "Türkiye kadın basketbolunun 2012 Londra ve 2016 Rio Olimpiyatları çeyrek finallerine yükselişine liderlik etti.",
+        "Avrupa'nın en büyük derbilerinde post becerisi, ribaund sertliği ve liderliği birleştirdi.",
+        "Türkiye'de genç kızların basketbola ilgisinde büyük bir dalga yarattı."
+      ],
+      "why_en": "Honoring Turkish basketball heritage means celebrating the women who carried the crescent onto Olympic courts.",
+      "why_tr": "Türk basketbol mirasını anmak, ay-yıldızı Olimpiyat sahalarına taşıyan kadınları da onurlandırmaktır.",
+      "influence_en": "Raised the competitive floor of Turkish club and national-team basketball.",
+      "influence_tr": "Türk kulüp ve milli takım basketbolunun rekabet standardını yükseltti.",
+      "source_url": "https://www.fiba.basketball/en/player/122993/nevriye-yilmaz"
+    },
+    {
+      "id": "toni-kukoc",
+      "name": "Toni Kukoč",
+      "collection": "before-their-time",
+      "period": "1985–2006",
+      "teams": "Jugoplastika Split, Benetton Treviso, Chicago Bulls",
+      "role": "Point Forward",
+      "monogram": "TK",
+      "achievements_en": "3× NBA Champion, 1996 Sixth Man of the Year, 3× EuroLeague Champion & Final Four MVP, Hall of Fame (2021).",
+      "achievements_tr": "3× NBA Şampiyonu, 1996 Yılın Altıncı Adamı, 3× EuroLeague Şampiyonu ve Final Four MVP, Hall of Fame (2021).",
+      "facts_en": [
+        "At 6'11\", played with guard-like passing vision, shooting touch, and ball handling decades before 'positionless basketball'.",
+        "Won three straight European club titles with Jugoplastika Split before joining Michael Jordan's Bulls.",
+        "Inducted into the Naismith Memorial Basketball Hall of Fame in 2021."
+      ],
+      "facts_tr": [
+        "'Pozisyonsuz basketbol' kavramından on yıllar önce 2.11 boyuyla gard görüşü, şut ve top hâkimiyeti sergiledi.",
+        "Michael Jordan'ın Bulls takımına katılmadan önce Jugoplastika Split ile üst üste üç Avrupa kulüp şampiyonluğu kazandı.",
+        "2021 yılında Naismith Memorial Basketball Hall of Fame'e seçildi."
+      ],
+      "why_en": "Long before modern stretch-fours and point-forwards became standard, Kukoč proved height never limits creativity.",
+      "why_tr": "Modern şutör uzunlar standartlaşmadan önce Kukoč, boyun yaratıcılığı asla sınırlamadığını kanıtladı.",
+      "influence_en": "Direct stylistic ancestor of today's European tall playmakers.",
+      "influence_tr": "Günümüzün Avrupalı uzun oyun kurucularının doğrudan stil atası.",
+      "source_url": "https://www.hoophall.com/hall-of-famers/toni-kukoc/"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1891",
+      "en": "James Naismith writes the 13 original rules of basketball in Springfield, Massachusetts.",
+      "tr": "James Naismith, Springfield'de basketbolun 13 özgün kuralını yazdı."
+    },
+    {
+      "year": "1892",
+      "en": "Senda Berenson adapts basketball for women at Smith College, founding women's collegiate play.",
+      "tr": "Senda Berenson, Smith College'da kadın basketbolunu başlattı."
+    },
+    {
+      "year": "1932",
+      "en": "FIBA is founded in Geneva, organizing international basketball worldwide.",
+      "tr": "FIBA Cenevre'de kurularak uluslararası basketbolu örgütledi."
+    },
+    {
+      "year": "1936",
+      "en": "Men's basketball debuts as an official Olympic sport in Berlin.",
+      "tr": "Erkek basketbolu Berlin'de ilk kez resmî Olimpiyat sporu oldu."
+    },
+    {
+      "year": "1950",
+      "en": "Earl Lloyd becomes the first African American to play in an NBA game.",
+      "tr": "Earl Lloyd bir NBA maçında oynayan ilk Afrikalı-Amerikalı oldu."
+    },
+    {
+      "year": "1954",
+      "en": "The 24-second shot clock revolutionizes game tempo and offense.",
+      "tr": "24 saniyelik hücum süresi oyun temposunda devrim yarattı."
+    },
+    {
+      "year": "1976",
+      "en": "Women's basketball debuts at the Montreal Olympics; Lusia Harris scores the first points.",
+      "tr": "Kadın basketbolu Montreal Olimpiyatları'na girdi; ilk sayıyı Lusia Harris attı."
+    },
+    {
+      "year": "1979",
+      "en": "The NBA adopts the three-point line; FIBA follows globally in 1984.",
+      "tr": "NBA üç sayı çizgisini kabul etti; FIBA 1984'te küresel olarak izledi."
+    },
+    {
+      "year": "1992",
+      "en": "Global integration accelerates as NBA and international legends share the Olympic stage.",
+      "tr": "NBA ve uluslararası efsanelerin Olimpiyat sahnesini paylaşmasıyla küreselleşme hızlandı."
+    },
+    {
+      "year": "2007",
+      "en": "Mehmet Okur becomes the first Turkish player selected as an NBA All-Star.",
+      "tr": "Mehmet Okur, NBA All-Star seçilen ilk Türk basketbolcu oldu."
+    },
+    {
+      "year": "2010",
+      "en": "Türkiye wins silver at the FIBA World Championship in Istanbul.",
+      "tr": "Türkiye, İstanbul'daki FIBA Dünya Şampiyonası'nda gümüş madalya kazandı."
+    },
+    {
+      "year": "2020s",
+      "en": "The playmaking center era flourishes globally through Jokić, Sabonis, and Alperen Şengün.",
+      "tr": "Oyun kurucu pivot çağı Jokić, Sabonis ve Alperen Şengün ile küresel ölçekte zirveye ulaşıyor."
+    }
+  ],
+  "alperen_connections": [
+    {
+      "name": "Hakeem Olajuwon",
+      "type_en": "Documented Houston Inspiration",
+      "type_tr": "Belgelenmiş Houston İlhamı",
+      "note_en": "Patience, pivot footwork, counter-fakes, and Houston Rockets center heritage directly shaped Alperen's post game.",
+      "note_tr": "Sabır, pivot ayak oyunları, sahte hareketler ve Houston Rockets pivot mirası Alperen'in post oyununu doğrudan şekillendirdi."
+    },
+    {
+      "name": "Arvydas Sabonis",
+      "type_en": "Stylistic Comparison",
+      "type_tr": "Stil Karşılaştırması",
+      "note_en": "High-post passing vision, seeing backdoor cutters early, and European big-man intuition.",
+      "note_tr": "Yüksek post pas görüşü, topsuz kesmeleri erken okuma ve Avrupalı uzun sezgisi."
+    },
+    {
+      "name": "Vlade Divac",
+      "type_en": "Stylistic Comparison",
+      "type_tr": "Stil Karşılaştırması",
+      "note_en": "Elbow playmaking, soft touch passing in traffic, and calm half-court hub leadership.",
+      "note_tr": "Dirsekten oyun kurma, trafikte yumuşak dokunuş paslar ve sakin yarı saha liderliği."
+    },
+    {
+      "name": "Mehmet Okur",
+      "type_en": "Turkish Heritage Milestone",
+      "type_tr": "Türk Basketbol Mirası",
+      "note_en": "First Turkish NBA All-Star who expanded the perimeter shooting blueprint for Turkish big men.",
+      "note_tr": "Türk uzunlar için dış şut ufkunu açan ilk Türk NBA All-Star'ı."
+    }
+  ]
+}

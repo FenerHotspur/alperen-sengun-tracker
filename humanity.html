@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alperen Şengün — Basketball Humanity Archive</title>
+  <meta name="description" content="A tribute to basketball history's forgotten pioneers, unsung heroes, architects, women's pioneers, international legends, and memorial archive — connected to Alperen Şengün." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #121216;
+      --surface-2: #18181D;
+      --crimson: #CE1141;
+      --crimson-soft: rgba(206, 17, 65, 0.14);
+      --ivory: #F5F1E8;
+      --silver: #B4B2AC;
+      --muted: #84817B;
+      --gold: #C8A96B;
+      --gold-soft: rgba(200, 169, 107, 0.14);
+      --line: rgba(245, 241, 232, 0.1);
+      --line-strong: rgba(245, 241, 232, 0.22);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --max: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ivory); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ivory); line-height: 1.62; overflow-x: clip; font-variant-numeric: tabular-nums; }
+    a { color: var(--ivory); text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+
+    /* Header */
+    .hdr { position: sticky; top: 0; z-index: 60; background: rgba(11, 11, 13, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .hdr-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; flex-wrap: wrap; padding-block: 8px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: 0.04em; }
+    .num { color: var(--crimson); font-family: var(--mono); font-size: 0.8rem; border: 1px solid var(--crimson); padding: 2px 6px; }
+    .nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--ivory); }
+    .nav a[aria-current="page"] { border-bottom: 1px solid var(--crimson); padding-bottom: 2px; }
+    .langs { display: inline-flex; border: 1px solid var(--line-strong); padding: 2px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; padding: 4px 10px; font-family: var(--mono); font-size: 0.68rem; color: var(--silver); }
+    .lang-btn.active { background: var(--crimson); color: #fff; font-weight: 600; }
+
+    /* Hero */
+    .hero { position: relative; padding: 92px 0 72px; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 82% 18%, rgba(206, 17, 65, 0.16), transparent 44%), radial-gradient(circle at 12% 85%, rgba(200, 169, 107, 0.1), transparent 42%), var(--bg); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 40px; align-items: end; }
+    .eyebrow { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: 16px; display: block; }
+    h1 { font-family: var(--serif); font-size: clamp(2.9rem, 6.2vw, 5.2rem); line-height: 0.96; font-weight: 500; letter-spacing: -0.02em; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero p { margin-top: 20px; font-size: 1.02rem; color: var(--silver); max-width: 56ch; }
+    .hero-quote { border-left: 2px solid var(--gold); padding: 14px 18px; background: var(--surface); font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.4; color: var(--ivory); }
+    .hero-quote small { display: block; margin-top: 10px; font-family: var(--mono); font-style: normal; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; background: var(--crimson); border: 1px solid var(--crimson); color: #fff; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s var(--ease), border-color 0.2s var(--ease); }
+    .btn:hover { background: #a90e35; border-color: #a90e35; }
+    .btn.outline { background: transparent; border-color: var(--line-strong); color: var(--ivory); }
+    .btn.outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Bands */
+    .band { padding: 76px 0; border-bottom: 1px solid var(--line); }
+    .band-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 34px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .band-head h2 { font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.25rem); font-weight: 500; line-height: 1.02; }
+    .band-head p { max-width: 50ch; color: var(--silver); font-size: 0.92rem; }
+
+    /* Daily Feature */
+    .feature-card { display: grid; grid-template-columns: 280px 1fr; border: 1px solid var(--line-strong); background: linear-gradient(135deg, var(--surface) 0%, #15141A 100%); }
+    .plate { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 24px; background: linear-gradient(180deg, rgba(206, 17, 65, 0.1), rgba(200, 169, 107, 0.08)); border-right: 1px solid var(--line); text-align: center; }
+    .monogram { width: 112px; height: 112px; border: 1px solid var(--gold); display: grid; place-items: center; font-family: var(--serif); font-size: 2.8rem; font-weight: 500; letter-spacing: 0.06em; color: var(--gold); background: rgba(11, 11, 13, 0.65); margin-bottom: 16px; }
+    .plate-meta { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+    .plate-period { margin-top: 6px; font-family: var(--mono); font-size: 0.72rem; color: var(--crimson); }
+    .feature-body { padding: 34px 36px; display: flex; flex-direction: column; gap: 16px; }
+    .feature-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .feature-body h3 { font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 500; line-height: 1.05; }
+    .pill { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .fact-list { list-style: none; display: grid; gap: 8px; }
+    .fact-list li { position: relative; padding-left: 18px; color: var(--silver); font-size: 0.92rem; }
+    .fact-list li::before { content: "—"; position: absolute; left: 0; color: var(--crimson); }
+    .remember-box { padding: 14px 16px; background: var(--surface-2); border-left: 2px solid var(--crimson); font-size: 0.92rem; color: var(--ivory); }
+    .remember-box strong { display: block; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .src-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.72rem; color: var(--gold); border-bottom: 1px solid rgba(200, 169, 107, 0.35); padding-bottom: 2px; width: fit-content; }
+    .src-link:hover { color: var(--ivory); border-color: var(--ivory); }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .search-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .search-input { flex: 1; min-width: 220px; min-height: 44px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ivory); font-size: 0.92rem; }
+    .search-input::placeholder { color: var(--muted); }
+    .count-badge { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { min-height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); background: transparent; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--silver); transition: all 0.2s var(--ease); }
+    .tab:hover { border-color: var(--gold); color: var(--ivory); }
+    .tab.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    /* Profile Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.25s var(--ease); }
+    .card:hover { border-color: var(--crimson); }
+    .card-top { padding: 20px 20px 14px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
+    .mini-mono { width: 48px; height: 48px; flex-shrink: 0; border: 1px solid var(--gold); display: grid; place-items: center; font-family: var(--serif); font-size: 1.25rem; color: var(--gold); background: rgba(200, 169, 107, 0.06); }
+    .card-top-meta { min-width: 0; }
+    .card-top-meta .col-tag { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--crimson); display: block; }
+    .card-top-meta h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.1; }
+    .card-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-meta { font-family: var(--mono); font-size: 0.66rem; color: var(--gold); }
+    .card-teams { font-size: 0.82rem; color: var(--muted); }
+    .card p { font-size: 0.88rem; color: var(--silver); }
+    .card-why { font-size: 0.84rem; color: var(--ivory); padding: 10px 12px; background: var(--surface-2); border-left: 2px solid var(--crimson); }
+    .card-foot { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.64rem; color: var(--muted); }
+    .card-foot a { color: var(--gold); }
+
+    /* Timeline */
+    .timeline-rail { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 14px; margin-bottom: 22px; }
+    .year-btn { flex-shrink: 0; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); background: var(--surface); font-family: var(--mono); font-size: 0.78rem; color: var(--silver); }
+    .year-btn.active { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: 600; }
+    .timeline-display { padding: 28px 32px; background: var(--surface); border: 1px solid var(--line-strong); border-left: 3px solid var(--gold); display: flex; gap: 28px; align-items: baseline; flex-wrap: wrap; }
+    .timeline-display .tl-year { font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--gold); line-height: 1; min-width: 110px; }
+    .timeline-display .tl-text { font-size: 1.05rem; color: var(--ivory); flex: 1; min-width: 240px; }
+
+    /* Connections */
+    .conn-card { background: var(--surface); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .conn-card h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; }
+    .conn-card p { font-size: 0.92rem; color: var(--silver); }
+    .conn-type { display: inline-flex; width: fit-content; padding: 3px 10px; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--crimson); background: var(--crimson-soft); color: #ff8fa8; }
+    .conn-type.stylistic { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+
+    /* Nomination Form */
+    .nom-wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; align-items: start; }
+    .nom-copy p { color: var(--silver); font-size: 0.95rem; margin-bottom: 16px; }
+    .nom-note { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); font-family: var(--mono); font-size: 0.72rem; color: var(--silver); line-height: 1.55; }
+    .nom-form { background: var(--surface); border: 1px solid var(--line-strong); padding: 26px; display: grid; gap: 14px; }
+    .field label { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--ivory); font-size: 0.92rem; }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .nom-status { font-family: var(--mono); font-size: 0.72rem; color: var(--gold); min-height: 18px; }
+
+    /* Policy & Footer */
+    .empty-state { padding: 40px 24px; text-align: center; border: 1px dashed var(--line-strong); color: var(--silver); grid-column: 1 / -1; }
+    footer { padding: 42px 0; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    footer a { color: var(--silver); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .feature-card, .nom-wrap { grid-template-columns: 1fr; }
+      .plate { border-right: 0; border-bottom: 1px solid var(--line); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .feature-body { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="container hdr-inner">
+      <a class="brand" href="./index.html"><span class="num">#28</span><span>ALPEREN ŞENGÜN</span></a>
+      <nav class="nav" aria-label="Archive navigation">
+        <a href="./index.html" data-i18n="nav_dash">Dashboard</a>
+        <a href="./heritage.html" data-i18n="nav_her">Heritage</a>
+        <a href="./humanity.html" aria-current="page" data-i18n="nav_hum">Humanity</a>
+        <a href="#archive" data-i18n="nav_arc">Archive</a>
+        <a href="#timeline" data-i18n="nav_tl">Timeline</a>
+        <a href="#nominate" data-i18n="nav_nom">Nominate</a>
+        <div class="langs" role="group" aria-label="Language selector">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="h_eye">Basketball Humanity Expansion · Verified Archive</span>
+          <h1 data-i18n="h_title" data-html="true">Every Hand That Built <em>the Game.</em></h1>
+          <p data-i18n="h_lead">A digital tribute to forgotten legends, unsung defenders, women's basketball pioneers, international trailblazers, and the architects behind the court — preserving verified history with zero fabricated quotes or AI archival portraits.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="#daily" data-i18n="h_cta1">Today's Feature</a>
+            <a class="btn outline" href="#archive" data-i18n="h_cta2">Browse 9 Collections</a>
+          </div>
+        </div>
+        <blockquote class="hero-quote">
+          <span data-i18n="h_quote">"No contribution to basketball history is too small to deserve recognition."</span>
+          <small data-i18n="h_quote_sub">Archive Charter · Verified Primary Sources Only</small>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="band" id="daily">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="d_eye">01 / Daily Heritage Feature</span>
+            <h2 data-i18n="d_title">Spotlight of the Day</h2>
+          </div>
+          <p id="dailyDateLabel"></p>
+        </div>
+        <div id="dailyMount" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band" id="archive">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="a_eye">02 / Editorial Archive</span>
+            <h2 data-i18n="a_title">Nine Collections</h2>
+          </div>
+          <p data-i18n="a_sub">Filter by collection or search by player, team, era, or role. Typographic archival monograms are used intentionally instead of synthetic portraits.</p>
+        </div>
+        <div class="controls">
+          <div class="search-row">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search name, team, role, or era..." aria-label="Search archive" />
+            <span id="resultCount" class="count-badge"></span>
+          </div>
+          <div id="collectionTabs" class="tabs" role="tablist" aria-label="Heritage collections"></div>
+        </div>
+        <div id="archiveGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section class="band" id="timeline">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="t_eye">03 / Interactive Chronology</span>
+            <h2 data-i18n="t_title">1891 to the Playmaking Center Era</h2>
+          </div>
+          <p data-i18n="t_sub">Select any year to trace how peach baskets, rule pioneers, and global integration shaped today's game.</p>
+        </div>
+        <div id="timelineRail" class="timeline-rail" role="tablist" aria-label="Chronological timeline"></div>
+        <div id="timelineDisplay" class="timeline-display" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band" id="connections">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="c_eye">04 / Living Lineage</span>
+            <h2 data-i18n="c_title">Connections to Alperen Şengün</h2>
+          </div>
+          <p data-i18n="c_sub">Distinguishing documented direct inspiration and Turkish heritage milestones from stylistic comparisons.</p>
+        </div>
+        <div id="connectionsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <section class="band" id="nominate">
+      <div class="container nom-wrap">
+        <div class="nom-copy">
+          <span class="eyebrow" data-i18n="n_eye">05 / Community Curation</span>
+          <h2 style="font-family:var(--serif);font-size:clamp(2rem,3.6vw,3rem);font-weight:500;line-height:1.05;margin-bottom:14px;" data-i18n="n_title">Nominate a Forgotten Legend</h2>
+          <p data-i18n="n_lead">Know an overlooked coach, referee, women's pioneer, role player, or international icon who belongs in this archive? Prepare a nomination below.</p>
+          <div class="nom-note" data-i18n="n_note">Zero-backend, spam-resistant submission: submitting opens a pre-filled GitHub Issue draft in your browser so maintainers can verify your HTTPS source before adding the profile.</div>
+        </div>
+        <form id="nomForm" class="nom-form">
+          <div class="field">
+            <label for="nomName" data-i18n="f_name">Player / Contributor Name</label>
+            <input id="nomName" type="text" required placeholder="e.g., Rıza Doğan / Mabel Landry" />
+          </div>
+          <div class="field">
+            <label for="nomCol" data-i18n="f_col">Collection</label>
+            <select id="nomCol"></select>
+          </div>
+          <div class="field">
+            <label for="nomSource" data-i18n="f_src">Verified HTTPS Source URL</label>
+            <input id="nomSource" type="url" required placeholder="https://www.hoophall.com/..." />
+          </div>
+          <div class="field">
+            <label for="nomReason" data-i18n="f_reason">Why They Deserve Recognition</label>
+            <textarea id="nomReason" required placeholder="Share career period, key contribution, and lasting influence..."></textarea>
+          </div>
+          <button class="btn" type="submit" data-i18n="f_submit">Open GitHub Issue Draft →</button>
+          <div id="nomStatus" class="nom-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span data-i18n="ft_left">Alperen Şengün Tracker · Basketball Humanity Archive (Static · Zero Paid APIs)</span>
+    <span><a href="./heritage.html" data-i18n="nav_her">Heritage</a> · <a href="./index.html" data-i18n="nav_dash">Dashboard</a> · <a href="https://github.com/FenerHotspur/alperen-sengun-tracker" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          nav_dash: "Dashboard",
+          nav_her: "Heritage",
+          nav_hum: "Humanity",
+          nav_arc: "Archive",
+          nav_tl: "Timeline",
+          nav_nom: "Nominate",
+          h_eye: "Basketball Humanity Expansion · Verified Archive",
+          h_title: "Every Hand That Built <em>the Game.</em>",
+          h_lead: "A digital tribute to forgotten legends, unsung defenders, women's basketball pioneers, international trailblazers, and the architects behind the court — preserving verified history with zero fabricated quotes or AI archival portraits.",
+          h_cta1: "Today's Feature",
+          h_cta2: "Browse 9 Collections",
+          h_quote: "\"No contribution to basketball history is too small to deserve recognition.\"",
+          h_quote_sub: "Archive Charter · Verified Primary Sources Only",
+          d_eye: "01 / Daily Heritage Feature",
+          d_title: "Spotlight of the Day",
+          a_eye: "02 / Editorial Archive",
+          a_title: "Nine Collections",
+          a_sub: "Filter by collection or search by player, team, era, or role. Typographic archival monograms are used intentionally instead of synthetic portraits.",
+          t_eye: "03 / Interactive Chronology",
+          t_title: "1891 to the Playmaking Center Era",
+          t_sub: "Select any year to trace how peach baskets, rule pioneers, and global integration shaped today's game.",
+          c_eye: "04 / Living Lineage",
+          c_title: "Connections to Alperen Şengün",
+          c_sub: "Distinguishing documented direct inspiration and Turkish heritage milestones from stylistic comparisons.",
+          n_eye: "05 / Community Curation",
+          n_title: "Nominate a Forgotten Legend",
+          n_lead: "Know an overlooked coach, referee, women's pioneer, role player, or international icon who belongs in this archive? Prepare a nomination below.",
+          n_note: "Zero-backend, spam-resistant submission: submitting opens a pre-filled GitHub Issue draft in your browser so maintainers can verify your HTTPS source before adding the profile.",
+          f_name: "Player / Contributor Name",
+          f_col: "Collection",
+          f_src: "Verified HTTPS Source URL",
+          f_reason: "Why They Deserve Recognition",
+          f_submit: "Open GitHub Issue Draft →",
+          ft_left: "Alperen Şengün Tracker · Basketball Humanity Archive (Static · Zero Paid APIs)",
+          all_cols: "All Collections",
+          why_remember: "Why We Remember",
+          influence_lbl: "Modern Influence",
+          primary_src: "Verified Source ↗",
+          search_ph: "Search name, team, role, or era...",
+          empty: "No profiles match your current filter.",
+          utc_prefix: "Rotates automatically via UTC day-of-year · ",
+          results_suffix: " profiles",
+          nom_bad_url: "Please provide a valid https:// source URL.",
+          nom_opened: "GitHub Issue draft prepared in a new tab.",
+          load_err: "Could not load data/humanity_archive.json. Serve this site over HTTP/HTTPS (e.g., GitHub Pages or python3 -m http.server)."
+        },
+        tr: {
+          nav_dash: "Pano",
+          nav_her: "Miras",
+          nav_hum: "İnsanlık Arşivi",
+          nav_arc: "Arşiv",
+          nav_tl: "Zaman Çizelgesi",
+          nav_nom: "Aday Göster",
+          h_eye: "Basketbol İnsanlık Arşivi · Doğrulanmış Koleksiyon",
+          h_title: "Oyunu İnşa Eden <em>Her El.</em>",
+          h_lead: "Unutulmuş efsanelere, görünmez savunmacılara, kadın basketbolunun öncülerine, uluslararası yıldızlara ve oyunun mimarlarına dijital bir saygı duruşu — uydurma alıntı veya sahte arşiv portresi olmadan.",
+          h_cta1: "Günün Seçkisi",
+          h_cta2: "9 Koleksiyonu Keşfet",
+          h_quote: "\"Basketbol tarihine yapılan hiçbir katkı, hatırlanmayacak kadar küçük değildir.\"",
+          h_quote_sub: "Arşiv İlkesi · Yalnızca Doğrulanmış Birincil Kaynaklar",
+          d_eye: "01 / Günlük Miras Seçkisi",
+          d_title: "Günün Öne Çıkanı",
+          a_eye: "02 / Editoryal Arşiv",
+          a_title: "Dokuz Koleksiyon",
+          a_sub: "Koleksiyona göre filtreleyin veya isim, takım, dönem ya da role göre arayın. Sentetik portre yerine bilinçli olarak tipografik arşiv monogramları kullanılır.",
+          t_eye: "03 / Etkileşimli Kronoloji",
+          t_title: "1891'den Oyun Kurucu Pivot Çağına",
+          t_sub: "Şeftali sepetlerinden kural öncülerine ve küresel bütünleşmeye uzanan kırılma noktalarını incelemek için bir yıl seçin.",
+          c_eye: "04 / Yaşayan Soy Ağacı",
+          c_title: "Alperen Şengün ile Bağlantılar",
+          c_sub: "Belgelenmiş doğrudan ilham ve Türk basketbol mirası dönüm noktalarını stil karşılaştırmalarından ayırarak sunar.",
+          n_eye: "05 / Topluluk Katkısı",
+          n_title: "Unutulmuş Bir Efsane Önerin",
+          n_lead: "Bu arşivde yer alması gerektiğini düşündüğünüz bir antrenör, hakem, kadın basketbol öncüsü, tamamlayıcı oyuncu veya uluslararası efsane mi var?",
+          n_note: "Sunucusuz ve spam'e dayanıklı gönderim: form, tarayıcınızda önceden doldurulmuş bir GitHub Issue taslağı açar; doğrulanan HTTPS kaynaklardan sonra profile eklenir.",
+          f_name: "Oyuncu / Katkı Sahibi Adı",
+          f_col: "Koleksiyon",
+          f_src: "Doğrulanmış HTTPS Kaynak URL",
+          f_reason: "Neden Hatırlanmalı?",
+          f_submit: "GitHub Issue Taslağını Aç →",
+          ft_left: "Alperen Şengün Tracker · Basketbol İnsanlık Arşivi (Statik · Ücretsiz)",
+          all_cols: "Tüm Koleksiyonlar",
+          why_remember: "Neden Hatırlıyoruz",
+          influence_lbl: "Modern Etkisi",
+          primary_src: "Doğrulanmış Kaynak ↗",
+          search_ph: "İsim, takım, rol veya dönem ara...",
+          empty: "Seçili filtreye uygun profil bulunamadı.",
+          utc_prefix: "UTC yılın günü ile otomatik yenilenir · ",
+          results_suffix: " profil",
+          nom_bad_url: "Lütfen geçerli bir https:// kaynak adresi girin.",
+          nom_opened: "GitHub Issue taslağı yeni sekmede hazırlandı.",
+          load_err: "data/humanity_archive.json yüklenemedi. Sayfayı HTTP/HTTPS üzerinden açın (ör. GitHub Pages veya python3 -m http.server)."
+        }
+      };
+
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      let lang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem("alperen_lang") || "en");
+      if (lang !== "tr" && lang !== "en") lang = "en";
+
+      let archiveData = null;
+      let activeCol = "all";
+      let searchTerm = "";
+      let activeYearIndex = 0;
+
+      function esc(str) {
+        return String(str ?? "").replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+
+      function t(key) {
+        return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+      }
+
+      function getUtcDayOfYear() {
+        const now = new Date();
+        const start = Date.UTC(now.getUTCFullYear(), 0, 0);
+        const current = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+        return Math.floor((current - start) / 86400000);
+      }
+
+      function collectionLabel(colId) {
+        if (!archiveData) return colId;
+        const found = archiveData.collections.find(c => c.id === colId);
+        return found ? (lang === "tr" ? found.tr : found.en) : colId;
+      }
+
+      function applyStaticI18n() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (el.getAttribute("data-html") === "true") {
+            el.innerHTML = t(key);
+          } else {
+            el.textContent = t(key);
+          }
+        });
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+        const si = document.getElementById("searchInput");
+        if (si) si.placeholder = t("search_ph");
+      }
+
+      function renderDaily() {
+        const mount = document.getElementById("dailyMount");
+        const dateLabel = document.getElementById("dailyDateLabel");
+        if (!archiveData || !archiveData.profiles.length) return;
+        const doy = getUtcDayOfYear();
+        const idx = doy % archiveData.profiles.length;
+        const prof = archiveData.profiles[idx];
+        const now = new Date();
+        const iso = now.toISOString().slice(0, 10);
+        dateLabel.textContent = t("utc_prefix") + iso + " (UTC #" + doy + ")";
+
+        const facts = lang === "tr" ? prof.facts_tr : prof.facts_en;
+        const ach = lang === "tr" ? prof.achievements_tr : prof.achievements_en;
+        const why = lang === "tr" ? prof.why_tr : prof.why_en;
+        const inf = lang === "tr" ? prof.influence_tr : prof.influence_en;
+
+        mount.innerHTML = `
+          <article class="feature-card">
+            <div class="plate">
+              <div class="monogram" aria-hidden="true">${esc(prof.monogram)}</div>
+              <div class="plate-meta">${esc(prof.role)}</div>
+              <div class="plate-period">${esc(prof.period)}</div>
+            </div>
+            <div class="feature-body">
+              <div class="feature-top">
+                <h3>${esc(prof.name)}</h3>
+                <span class="pill">${esc(collectionLabel(prof.collection))}</span>
+              </div>
+              <div class="card-teams">${esc(prof.teams)}</div>
+              <p>${esc(ach)}</p>
+              <ul class="fact-list">
+                ${facts.map(f => `<li>${esc(f)}</li>`).join("")}
+              </ul>
+              <div class="remember-box">
+                <strong>${esc(t("why_remember"))}</strong>
+                ${esc(why)}
+              </div>
+              <p style="font-size:0.86rem;color:var(--silver);"><strong style="color:var(--ivory);">${esc(t("influence_lbl"))}:</strong> ${esc(inf)}</p>
+              <a class="src-link" href="${esc(prof.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("primary_src"))}</a>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderTabs() {
+        const tabs = document.getElementById("collectionTabs");
+        const sel = document.getElementById("nomCol");
+        if (!archiveData) return;
+        const btns = [`<button class="tab ${activeCol === "all" ? "active" : ""}" type="button" role="tab" aria-selected="${activeCol === "all"}" data-col="all">${esc(t("all_cols"))}</button>`];
+        archiveData.collections.forEach(c => {
+          const label = lang === "tr" ? c.tr : c.en;
+          const isAct = activeCol === c.id;
+          btns.push(`<button class="tab ${isAct ? "active" : ""}" type="button" role="tab" aria-selected="${isAct}" data-col="${esc(c.id)}">${esc(label)}</button>`);
+        });
+        tabs.innerHTML = btns.join("");
+        tabs.querySelectorAll(".tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCol = btn.getAttribute("data-col");
+            renderTabs();
+            renderArchive();
+          });
+        });
+
+        const prevVal = sel.value;
+        sel.innerHTML = archiveData.collections.map(c => `<option value="${esc(c.id)}">${esc(lang === "tr" ? c.tr : c.en)}</option>`).join("");
+        if (prevVal) sel.value = prevVal;
+      }
+
+      function renderArchive() {
+        const grid = document.getElementById("archiveGrid");
+        const count = document.getElementById("resultCount");
+        if (!archiveData) return;
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = archiveData.profiles.filter(p => {
+          if (activeCol !== "all" && p.collection !== activeCol) return false;
+          if (!q) return true;
+          const hay = [
+            p.name, p.teams, p.role, p.period,
+            p.achievements_en, p.achievements_tr,
+            p.why_en, p.why_tr,
+            ...(p.facts_en || []), ...(p.facts_tr || [])
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+        count.textContent = filtered.length + t("results_suffix");
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="empty-state">${esc(t("empty"))}</div>`;
+          return;
+        }
+        grid.innerHTML = filtered.map(p => {
+          const ach = lang === "tr" ? p.achievements_tr : p.achievements_en;
+          const why = lang === "tr" ? p.why_tr : p.why_en;
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <div class="mini-mono" aria-hidden="true">${esc(p.monogram)}</div>
+                  <div class="card-top-meta">
+                    <span class="col-tag">${esc(collectionLabel(p.collection))}</span>
+                    <h3>${esc(p.name)}</h3>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">${esc(p.period)} · ${esc(p.role)}</div>
+                  <div class="card-teams">${esc(p.teams)}</div>
+                  <p>${esc(ach)}</p>
+                  <div class="card-why">${esc(why)}</div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span>${esc(t("why_remember"))}</span>
+                <a href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("primary_src"))}</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderTimeline() {
+        const rail = document.getElementById("timelineRail");
+        const display = document.getElementById("timelineDisplay");
+        if (!archiveData || !archiveData.timeline.length) return;
+        rail.innerHTML = archiveData.timeline.map((item, idx) => `
+          <button class="year-btn ${idx === activeYearIndex ? "active" : ""}" type="button" role="tab" aria-selected="${idx === activeYearIndex}" data-idx="${idx}">${esc(item.year)}</button>
+        `).join("");
+        rail.querySelectorAll(".year-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeYearIndex = Number(btn.getAttribute("data-idx"));
+            renderTimeline();
+          });
+        });
+        const cur = archiveData.timeline[activeYearIndex];
+        display.innerHTML = `
+          <div class="tl-year">${esc(cur.year)}</div>
+          <div class="tl-text">${esc(lang === "tr" ? cur.tr : cur.en)}</div>
+        `;
+      }
+
+      function renderConnections() {
+        const grid = document.getElementById("connectionsGrid");
+        if (!archiveData) return;
+        grid.innerHTML = (archiveData.alperen_connections || []).map(c => {
+          const typeLabel = lang === "tr" ? c.type_tr : c.type_en;
+          const note = lang === "tr" ? c.note_tr : c.note_en;
+          const isStylistic = /stylistic|stil/i.test(typeLabel);
+          return `
+            <article class="conn-card">
+              <span class="conn-type ${isStylistic ? "stylistic" : ""}">${esc(typeLabel)}</span>
+              <h3>${esc(c.name)}</h3>
+              <p>${esc(note)}</p>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderAll() {
+        applyStaticI18n();
+        if (!archiveData) return;
+        renderDaily();
+        renderTabs();
+        renderArchive();
+        renderTimeline();
+        renderConnections();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          lang = btn.getAttribute("data-lang");
+          localStorage.setItem("alperen_lang", lang);
+          renderAll();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        searchTerm = e.target.value;
+        renderArchive();
+      });
+
+      document.getElementById("nomForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("nomName").value.trim();
+        const col = document.getElementById("nomCol").value;
+        const src = document.getElementById("nomSource").value.trim();
+        const reason = document.getElementById("nomReason").value.trim();
+        const status = document.getElementById("nomStatus");
+        if (!src.startsWith("https://")) {
+          status.textContent = t("nom_bad_url");
+          return;
+        }
+        const title = "[Heritage Nomination] " + name;
+        const body = [
+          "### Proposed Profile",
+          "- **Name:** " + name,
+          "- **Collection:** " + col,
+          "- **Verified HTTPS Source:** " + src,
+          "",
+          "### Why They Deserve Recognition",
+          reason
+        ].join("\n");
+        const issueUrl = "https://github.com/FenerHotspur/alperen-sengun-tracker/issues/new?title="
+          + encodeURIComponent(title) + "&body=" + encodeURIComponent(body) + "&labels=heritage-nomination";
+        window.open(issueUrl, "_blank", "noopener,noreferrer");
+        status.textContent = t("nom_opened");
+      });
+
+      function boot(data) {
+        archiveData = data;
+        renderAll();
+      }
+
+      applyStaticI18n();
+      if (window.__HUMANITY_DATA__) {
+        boot(window.__HUMANITY_DATA__);
+      } else {
+        fetch("./data/humanity_archive.json")
+          .then(res => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(boot)
+          .catch(() => {
+            document.getElementById("dailyMount").innerHTML = `<div class="empty-state">${esc(t("load_err"))}</div>`;
+          });
+      }
+    })();
+  </script>
+</body>
+</html>
