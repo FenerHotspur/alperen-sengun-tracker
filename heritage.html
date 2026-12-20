@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alperen Şengün — Next-Gen Heritage, Tactics &amp; Lineage</title>
+  <meta name="description" content="Next-generation basketball intelligence & heritage edition: Houston Rockets big-man lineage, Turkish NBA pioneers, European playmaking bigs, Jordan Era & 90s Hall of Respect, interactive SVG high-post tactics, and verified legacy milestones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #121216;
+      --surface-2: #18181D;
+      --crimson: #CE1141;
+      --crimson-soft: rgba(206, 17, 65, 0.14);
+      --ivory: #F5F1E8;
+      --silver: #B4B2AC;
+      --muted: #84817B;
+      --gold: #C8A96B;
+      --line: rgba(245, 241, 232, 0.1);
+      --line-strong: rgba(245, 241, 232, 0.22);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --max: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ivory); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ivory); line-height: 1.62; overflow-x: clip; font-variant-numeric: tabular-nums; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--ivory); text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+
+    /* Header */
+    .hdr { position: sticky; top: 0; z-index: 60; background: rgba(11, 11, 13, 0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .hdr-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; flex-wrap: wrap; padding-block: 8px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: 0.04em; }
+    .num { color: var(--crimson); font-family: var(--mono); font-size: 0.8rem; border: 1px solid var(--crimson); padding: 2px 6px; }
+    .nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+    .nav a:hover { color: var(--ivory); }
+    .langs { display: inline-flex; border: 1px solid var(--line-strong); padding: 2px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; padding: 4px 10px; font-family: var(--mono); font-size: 0.68rem; color: var(--silver); }
+    .lang-btn.active { background: var(--crimson); color: #fff; font-weight: 600; }
+
+    /* Hero */
+    .hero { position: relative; min-height: min(84vh, 720px); display: flex; align-items: flex-end; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.76); }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,13,0.9) 0%, rgba(11,11,13,0.45) 58%, rgba(11,11,13,0.25) 100%), linear-gradient(180deg, rgba(11,11,13,0.2) 0%, rgba(11,11,13,0.95) 100%); }
+    .hero-body { position: relative; z-index: 2; padding: 80px 0 64px; max-width: 720px; }
+    .eyebrow { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: 16px; display: block; }
+    h1 { font-family: var(--serif); font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: 0.94; font-weight: 500; letter-spacing: -0.02em; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero p { margin-top: 20px; font-size: 1.02rem; color: var(--silver); max-width: 52ch; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: var(--crimson); border: 1px solid var(--crimson); color: #fff; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .btn.outline { background: transparent; border-color: var(--line-strong); color: var(--ivory); }
+    .btn.outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Bands */
+    .band { padding: 78px 0; border-bottom: 1px solid var(--line); }
+    .band-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .band-head h2 { font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 500; line-height: 1.02; }
+    .band-head p { max-width: 48ch; color: var(--silver); font-size: 0.92rem; }
+
+    /* Filter Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab { min-height: 36px; padding: 0 16px; border: 1px solid var(--line-strong); background: transparent; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); }
+    .tab.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    /* Lineage Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.25s var(--ease); }
+    .card:hover { border-color: var(--crimson); }
+    .card-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: brightness(0.92); }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .card h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; line-height: 1.1; }
+    .card p { font-size: 0.88rem; color: var(--silver); }
+    .echo { font-size: 0.84rem; color: var(--ivory); padding: 10px 12px; background: var(--surface-2); border-left: 2px solid var(--crimson); margin-top: 4px; }
+    .card-foot { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.66rem; color: var(--muted); }
+    .card-foot a { color: var(--crimson); }
+
+    /* Era Table */
+    .era-table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--surface); border: 1px solid var(--line); }
+    .era-table th, .era-table td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.9rem; vertical-align: top; }
+    .era-table th { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); background: var(--surface-2); }
+    .era-table td:first-child { font-weight: 600; color: var(--ivory); width: 22%; }
+
+    /* Tactical SVG Court */
+    .tactics-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; }
+    .court-box { background: var(--surface); border: 1px solid var(--line); padding: 18px; }
+    .court-svg { width: 100%; height: auto; display: block; }
+    .tac-panel { background: var(--surface); border: 1px solid var(--line); padding: 26px; }
+    .tac-panel h3 { font-family: var(--serif); font-size: 2rem; font-weight: 500; margin-bottom: 10px; }
+    .tac-panel p { color: var(--silver); font-size: 0.94rem; }
+    .dash-anim { stroke-dasharray: 8 6; animation: dash 1.8s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -28; } }
+
+    /* Milestones & Scout Log */
+    .ms-item { background: var(--surface); border: 1px solid var(--line); padding: 20px; }
+    .ms-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+    .ms-top strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+    .ms-top span { font-family: var(--mono); font-size: 0.78rem; color: var(--gold); }
+    .bar-bg { height: 6px; background: var(--surface-2); overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold)); }
+    .scout-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); }
+    .tag { display: inline-block; padding: 3px 8px; background: var(--crimson-soft); border: 1px solid rgba(206,17,65,0.4); color: #ff8fa8; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; margin-left: 6px; }
+
+    /* Footer */
+    footer { padding: 40px 0; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } .tactics-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } .era-table td:first-child { width: auto; } .era-table { display: block; overflow-x: auto; } }
+    @media (prefers-reduced-motion: reduce) { .dash-anim { animation: none; } *, *::before, *::after { transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="container hdr-inner">
+      <a class="brand" href="./index.html"><span class="num">#28</span><span>ALPEREN ŞENGÜN</span></a>
+      <nav class="nav" aria-label="Heritage navigation">
+        <a href="./index.html" data-i18n="nav_dash">Dashboard</a>
+        <a href="#lineage" data-i18n="nav_lin">Lineage</a>
+        <a href="#eras" data-i18n="nav_era">Jordan Era</a>
+        <a href="#tactics" data-i18n="nav_tac">Tactics</a>
+        <a href="#legacy" data-i18n="nav_leg">Legacy</a>
+        <div class="langs" role="group" aria-label="Language selector">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./assets/heritage-hero.jpg" alt="Architectural dark basketball gallery illuminated by warm daylight shaft" />
+      <div class="container hero-body">
+        <span class="eyebrow" data-i18n="h_eye">Next-Gen NBA Intelligence · Heritage Edition</span>
+        <h1 data-i18n="h_title" data-html="true">The Lineage of <em>the Big Man.</em></h1>
+        <p data-i18n="h_lead">From Hakeem Olajuwon's Houston footwork and the 1990s Jordan Era to Turkish NBA pioneers and European playmaking centers — connecting history to Alperen Şengün's modern game.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#lineage" data-i18n="h_cta1">Explore Lineage →</a>
+          <a class="btn outline" href="#tactics" data-i18n="h_cta2">Interactive Tactics</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="lineage">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="l_eye">01 / Hall of Respect</span>
+            <h2 data-i18n="l_title">Lineage of the Big Man</h2>
+          </div>
+          <p data-i18n="l_copy">Verified career milestones and stylistic echoes across Houston Rockets history, Türkiye, Europe, and the 1990s Jordan Era.</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" data-grp="all" data-i18n="t_all">All</button>
+          <button class="tab" type="button" data-grp="rockets" data-i18n="t_rock">Rockets</button>
+          <button class="tab" type="button" data-grp="turkiye" data-i18n="t_tr">Türkiye</button>
+          <button class="tab" type="button" data-grp="europe" data-i18n="t_eu">Europe</button>
+          <button class="tab" type="button" data-grp="jordan-era" data-i18n="t_90">Jordan Era</button>
+        </div>
+        <div class="grid-3" id="lineage-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band" id="eras">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="e_eye">02 / Era Context</span>
+            <h2 data-i18n="e_title">Jordan Era vs. Modern NBA</h2>
+          </div>
+          <p data-i18n="e_copy">Comparing eras honestly requires pace, rule, and spacing context — never raw box scores in isolation.</p>
+        </div>
+        <img src="./assets/plate-jordan-era.jpg" alt="1990s basketball arena tunnel view bathed in crimson and tungsten light" style="width:100%;max-height:360px;object-fit:cover;border:1px solid var(--line);margin-bottom:22px" loading="lazy" />
+        <table class="era-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_m">Dimension</th>
+              <th data-i18n="th_90">1990s / Jordan Era</th>
+              <th data-i18n="th_mod">Modern NBA (2020s)</th>
+            </tr>
+          </thead>
+          <tbody id="era-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band" id="tactics">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="tac_eye">03 / Playmaking Lab</span>
+            <h2 data-i18n="tac_title">High-Post Tactical Board</h2>
+          </div>
+          <p data-i18n="tac_copy">Select a Houston Rockets high-post concept below to visualize authentic passing and cutting lanes (no invented X/Y shot charts).</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" type="button" data-tac="split" data-i18n="tac_1">Elbow Split-Action</button>
+          <button class="tab" type="button" data-tac="dho" data-i18n="tac_2">DHO &amp; Short Roll</button>
+          <button class="tab" type="button" data-tac="backdoor" data-i18n="tac_3">Backdoor Cut Vision</button>
+          <button class="tab" type="button" data-tac="kickout" data-i18n="tac_4">Low-Post Kick-Out</button>
+        </div>
+        <div class="tactics-wrap">
+          <div class="court-box">
+            <svg class="court-svg" viewBox="0 0 500 320" role="img" aria-label="Interactive NBA half-court tactical diagram">
+              <defs>
+                <marker id="arr-c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#CE1141"/></marker>
+                <marker id="arr-g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#C8A96B"/></marker>
+              </defs>
+              <rect x="10" y="10" width="480" height="300" fill="#101014" stroke="rgba(245,241,232,0.22)" stroke-width="2"/>
+              <path d="M55 10 V105 A195 195 0 0 0 445 105 V10" fill="none" stroke="rgba(245,241,232,0.22)" stroke-width="1.8"/>
+              <rect x="175" y="10" width="150" height="175" fill="rgba(206,17,65,0.06)" stroke="rgba(245,241,232,0.28)" stroke-width="1.6"/>
+              <circle cx="250" cy="185" r="52" fill="none" stroke="rgba(245,241,232,0.22)" stroke-width="1.5"/>
+              <circle cx="250" cy="48" r="9" fill="none" stroke="#CE1141" stroke-width="2.2"/>
+              <line x1="224" y1="36" x2="276" y2="36" stroke="#F5F1E8" stroke-width="2.2"/>
+              <g id="tac-overlay"></g>
+            </svg>
+          </div>
+          <div class="tac-panel">
+            <span class="eyebrow" id="tac-badge">CONCEPT 01</span>
+            <h3 id="tac-head">High-Post Elbow Split-Action</h3>
+            <p id="tac-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="legacy">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="eyebrow" data-i18n="leg_eye">04 / Verified Progress</span>
+            <h2 data-i18n="leg_title">Legacy Milestones &amp; Scout Tags</h2>
+          </div>
+          <p data-i18n="leg_copy">Grounded in verified NBA career totals from data/stats.json with automated rule-based scout tags for recent games.</p>
+        </div>
+        <div class="grid-2" id="ms-grid"></div>
+        <h3 style="font-family:var(--serif);font-size:1.8rem;font-weight:500;margin:38px 0 14px" data-i18n="sc_title">Recent Game Scout Tags</h3>
+        <div style="display:flex;flex-direction:column;gap:10px" id="scout-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Alperen Şengün Tracker · Next-Gen Heritage Edition</span>
+    <span data-i18n="f_note">Original editorial photography · Zero fabricated stats</span>
+  </footer>
+
+  <script>
+    (() => {
+      const T = {
+        en: {
+          nav_dash: "Dashboard", nav_lin: "Lineage", nav_era: "Jordan Era", nav_tac: "Tactics", nav_leg: "Legacy",
+          h_eye: "Next-Gen NBA Intelligence · Heritage Edition",
+          h_title: "The Lineage of <em>the Big Man.</em>",
+          h_lead: "From Hakeem Olajuwon's Houston footwork and the 1990s Jordan Era to Turkish NBA pioneers and European playmaking centers — connecting history to Alperen Şengün's modern game.",
+          h_cta1: "Explore Lineage →", h_cta2: "Interactive Tactics",
+          l_eye: "01 / Hall of Respect", l_title: "Lineage of the Big Man",
+          l_copy: "Verified career milestones and stylistic echoes across Houston Rockets history, Türkiye, Europe, and the 1990s Jordan Era.",
+          t_all: "All", t_rock: "Rockets", t_tr: "Türkiye", t_eu: "Europe", t_90: "Jordan Era",
+          e_eye: "02 / Era Context", e_title: "Jordan Era vs. Modern NBA",
+          e_copy: "Comparing eras honestly requires pace, rule, and spacing context — never raw box scores in isolation.",
+          th_m: "Dimension", th_90: "1990s / Jordan Era", th_mod: "Modern NBA (2020s)",
+          tac_eye: "03 / Playmaking Lab", tac_title: "High-Post Tactical Board",
+          tac_copy: "Select a Houston Rockets high-post concept below to visualize authentic passing and cutting lanes (no invented X/Y shot charts).",
+          tac_1: "Elbow Split-Action", tac_2: "DHO & Short Roll", tac_3: "Backdoor Cut Vision", tac_4: "Low-Post Kick-Out",
+          leg_eye: "04 / Verified Progress", leg_title: "Legacy Milestones & Scout Tags",
+          leg_copy: "Grounded in verified NBA career totals from data/stats.json with automated rule-based scout tags for recent games.",
+          sc_title: "Recent Game Scout Tags", f_note: "Original editorial photography · Zero fabricated stats",
+          echo_lbl: "Echo in Alperen's Game", src_lbl: "Reference ↗", gap_lbl: "remaining"
+        },
+        tr: {
+          nav_dash: "Panel", nav_lin: "Miras", nav_era: "Jordan Dönemi", nav_tac: "Taktik", nav_leg: "Eşik Takibi",
+          h_eye: "Yeni Nesil NBA Analitiği · Miras Sürümü",
+          h_title: "Uzunların <em>Miras Zinciri.</em>",
+          h_lead: "Hakeem Olajuwon'un Houston ayak oyunlarından ve 1990'lar Jordan Döneminden Türk NBA öncülerine ve Avrupalı oyun kurucu uzunlara — tarihten Alperen Şengün'ün modern oyununa.",
+          h_cta1: "Mirası Keşfet →", h_cta2: "Taktik Tahtası",
+          l_eye: "01 / Saygı Galerisi", l_title: "Uzunların Miras Zinciri",
+          l_copy: "Houston Rockets tarihi, Türkiye, Avrupa ve 1990'lar Jordan Dönemi boyunca doğrulanmış kariyer özetleri ve stil izleri.",
+          t_all: "Tümü", t_rock: "Rockets", t_tr: "Türkiye", t_eu: "Avrupa", t_90: "Jordan Dönemi",
+          e_eye: "02 / Dönem Bağlamı", e_title: "Jordan Dönemi ve Modern NBA",
+          e_copy: "Dönemleri dürüstçe kıyaslamak ham sayılardan değil; tempo, kural ve alan paylaşımı bağlamından geçer.",
+          th_m: "Boyut", th_90: "1990'lar / Jordan Dönemi", th_mod: "Modern NBA (2020'ler)",
+          tac_eye: "03 / Oyun Kurma Laboratuvarı", tac_title: "Yüksek Post Taktik Tahtası",
+          tac_copy: "Gerçek Rockets yüksek post setlerini ve pas/kesme koridorlarını görmek için bir kavram seçin (uydurma şut koordinatı içermez).",
+          tac_1: "Dirsek Split-Action", tac_2: "DHO & Kısa Devrilme", tac_3: "Backdoor Kesme", tac_4: "Alçak Post Dışarı Pas",
+          leg_eye: "04 / Doğrulanmış İlerleme", leg_title: "Kariyer Eşikleri ve Scout Etiketleri",
+          leg_copy: "data/stats.json içindeki doğrulanmış kariyer toplamları ve son maçlar için otomatik kural tabanlı scout etiketleri.",
+          sc_title: "Son Maç Scout Etiketleri", f_note: "Özgün editoryal görseller · Sıfır uydurma istatistik",
+          echo_lbl: "Alperen'in Oyunundaki İz", src_lbl: "Kaynak ↗", gap_lbl: "kaldı"
+        }
+      };
+
+      const TACTICS = {
+        split: {
+          code: "CONCEPT 01",
+          en: ["High-Post Elbow Split-Action", "Alperen catches at the free-throw elbow facing the basket. Two perimeter teammates cross off a flare/pin-down screen, forcing defenders to choose between a slipping cutter or an open wing three."],
+          tr: ["Dirsek Split-Action", "Alperen serbest atış dirseğinde yüzü potaya dönük topu alır. İki dış oyuncu perde üzerinden çapraz keser; savunma potaya dalan kesici ile boş üçlükçü arasında seçim yapmak zorunda kalır."],
+          svg: `<circle cx="175" cy="185" r="14" fill="#CE1141"/><text x="175" y="190" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">28</text>
+                <circle cx="95" cy="120" r="11" fill="#18181D" stroke="#F5F1E8" stroke-width="1.6"/>
+                <circle cx="115" cy="245" r="11" fill="#18181D" stroke="#F5F1E8" stroke-width="1.6"/>
+                <path d="M105 128 Q160 110 230 70" fill="none" stroke="#CE1141" stroke-width="2.5" class="dash-anim" marker-end="url(#arr-c)"/>
+                <path d="M126 238 Q165 215 110 155" fill="none" stroke="#C8A96B" stroke-width="2.2" class="dash-anim" marker-end="url(#arr-g)"/>
+                <line x1="186" y1="176" x2="224" y2="82" stroke="#F5F1E8" stroke-width="1.6" stroke-dasharray="4 4"/>`
+        },
+        dho: {
+          code: "CONCEPT 02",
+          en: ["DHO & Short Roll", "After a dribble hand-off above the arc, Alperen flips the angle and slips into the free-throw line pocket against a blitz. From 4-on-3 space, he hits the weak-side corner or lobs to the dunker spot."],
+          tr: ["DHO ve Kısa Devrilme", "Üç sayı çizgisi üzerinde elden pas (DHO) sonrası Alperen sıkıştırmaya karşı serbest atış çizgisi boşluğuna devrilir. 4'e 3 avantajında ters köşe şutörünü ya da pota altı pasını bulur."],
+          svg: `<circle cx="250" cy="235" r="14" fill="#CE1141"/><text x="250" y="240" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">28</text>
+                <circle cx="290" cy="240" r="11" fill="#18181D" stroke="#F5F1E8" stroke-width="1.6"/>
+                <path d="M292 228 Q350 185 385 110" fill="none" stroke="#C8A96B" stroke-width="2.2" class="dash-anim" marker-end="url(#arr-g)"/>
+                <path d="M250 220 L250 152" fill="none" stroke="#CE1141" stroke-width="2.6" class="dash-anim" marker-end="url(#arr-c)"/>
+                <path d="M240 144 L95 72" fill="none" stroke="#F5F1E8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-g)"/>`
+        },
+        backdoor: {
+          code: "CONCEPT 03",
+          en: ["Backdoor Cut Vision", "When defenders overplay the wing denial, Alperen holds the ball high at the elbow as a pivot passer and threads a timed bounce pass into the baseline lane."],
+          tr: ["Backdoor Kesme Görüşü", "Savunma kanat pasını aşırı baskıyla kestiğinde Alperen topu dirsekte yukarıda tutar ve dip çizgi koridoruna zamanlaması kusursuz bir yerden pas bırakır."],
+          svg: `<circle cx="325" cy="185" r="14" fill="#CE1141"/><text x="325" y="190" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">28</text>
+                <circle cx="425" cy="135" r="11" fill="#18181D" stroke="#F5F1E8" stroke-width="1.6"/>
+                <path d="M418 124 Q355 72 280 58" fill="none" stroke="#CE1141" stroke-width="2.5" class="dash-anim" marker-end="url(#arr-c)"/>
+                <line x1="316" y1="173" x2="282" y2="66" stroke="#C8A96B" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arr-g)"/>`
+        },
+        kickout: {
+          code: "CONCEPT 04",
+          en: ["Low-Post Pivot & Kick-Out", "Drawing a double-team on the left block, Alperen keeps his dribble alive, scans the cross-court weak side, and fires a skip pass to a relocating shooter."],
+          tr: ["Alçak Post Pivotu ve Dışarı Pas", "Sol blokta ikili sıkıştırma geldiğinde Alperen top hâkimiyetini korur, zayıf tarafı okur ve yer değiştiren şutöre çapraz pas çıkarır."],
+          svg: `<circle cx="170" cy="88" r="14" fill="#CE1141"/><text x="170" y="93" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">28</text>
+                <circle cx="430" cy="80" r="11" fill="#18181D" stroke="#C8A96B" stroke-width="1.8"/>
+                <circle cx="395" cy="215" r="11" fill="#18181D" stroke="#F5F1E8" stroke-width="1.6"/>
+                <path d="M184 88 Q300 45 415 78" fill="none" stroke="#CE1141" stroke-width="2.5" class="dash-anim" marker-end="url(#arr-c)"/>
+                <path d="M182 96 L382 208" fill="none" stroke="#C8A96B" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-g)"/>`
+        }
+      };
+
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      let lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("as_lang") || "en");
+      if (!T[lang]) lang = "en";
+      let grp = "all";
+      let tac = "split";
+      let lineage = { legends: [], eras_comparison: [], milestones: [] };
+      let stats = { recent_games: [] };
+
+      const render = () => {
+        document.documentElement.lang = lang;
+        const d = T[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (el.getAttribute("data-html") === "true") el.innerHTML = d[k];
+          else el.textContent = d[k];
+        });
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+
+        // Lineage
+        const list = grp === "all" ? lineage.legends : lineage.legends.filter((x) => x.group === grp);
+        document.getElementById("lineage-grid").innerHTML = list.map((x) => `
+          <article class="card">
+            <img class="card-img" src="${esc(x.plate)}" alt="${esc(x.name)}" loading="lazy" />
+            <div class="card-body">
+              <div class="meta"><span>${esc(x.group)}</span><span>${esc(x.era)}</span></div>
+              <h3>${esc(x.name)}</h3>
+              <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted)">${esc(x.identity)}</p>
+              <p>${esc(lang === "tr" ? x.highlights_tr : x.highlights_en)}</p>
+              <div class="echo"><strong style="font-family:var(--mono);font-size:0.62rem;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px">${esc(d.echo_lbl)}</strong>${esc(lang === "tr" ? x.echo_tr : x.echo_en)}</div>
+            </div>
+            <div class="card-foot"><span>Basketball Reference</span><a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">${esc(d.src_lbl)}</a></div>
+          </article>`).join("");
+
+        // Eras table
+        document.getElementById("era-tbody").innerHTML = (lineage.eras_comparison || []).map((r) => `
+          <tr>
+            <td>${esc(lang === "tr" ? r.metric_tr : r.metric_en)}</td>
+            <td>${esc(lang === "tr" ? r.era_90s_tr : r.era_90s_en)}</td>
+            <td>${esc(lang === "tr" ? r.modern_tr : r.modern_en)}</td>
+          </tr>`).join("");
+
+        // Tactics
+        const tc = TACTICS[tac];
+        document.getElementById("tac-badge").textContent = tc.code;
+        document.getElementById("tac-head").textContent = tc[lang][0];
+        document.getElementById("tac-desc").textContent = tc[lang][1];
+        document.getElementById("tac-overlay").innerHTML = tc.svg;
+
+        // Milestones
+        document.getElementById("ms-grid").innerHTML = (lineage.milestones || []).map((m) => {
+          const pct = Math.min(100, Math.round((m.current / m.target) * 100));
+          const gap = Math.max(0, m.target - m.current);
+          return `<div class="ms-item">
+            <div class="ms-top"><strong>${esc(lang === "tr" ? m.label_tr : m.label_en)}</strong><span>${m.current.toLocaleString()} / ${m.target.toLocaleString()} ${esc(m.unit)}</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <div style="margin-top:8px;font-family:var(--mono);font-size:0.68rem;color:var(--muted)">${pct}% · ${gap.toLocaleString()} ${esc(m.unit)} ${esc(d.gap_lbl)}</div>
+          </div>`;
+        }).join("");
+
+        // Scout tags
+        document.getElementById("scout-list").innerHTML = (stats.recent_games || []).slice(0, 8).map((g) => `
+          <div class="scout-row">
+            <div><strong style="font-family:var(--mono);font-size:0.82rem">${esc(g.date)} · ${esc(g.opp || g.opponent || "")}</strong></div>
+            <div style="font-family:var(--mono);font-size:0.82rem;color:var(--silver)">${g.pts ?? "—"} PTS · ${g.reb ?? "—"} REB · ${g.ast ?? "—"} AST ${(g.scout_tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+          </div>`).join("");
+      };
+
+      document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        try { localStorage.setItem("as_lang", lang); } catch (_) {}
+        render();
+      }));
+      document.querySelectorAll("[data-grp]").forEach((b) => b.addEventListener("click", () => {
+        grp = b.dataset.grp;
+        document.querySelectorAll("[data-grp]").forEach((x) => x.classList.toggle("active", x === b));
+        render();
+      }));
+      document.querySelectorAll("[data-tac]").forEach((b) => b.addEventListener("click", () => {
+        tac = b.dataset.tac;
+        document.querySelectorAll("[data-tac]").forEach((x) => x.classList.toggle("active", x === b));
+        render();
+      }));
+
+      (async () => {
+        if (window.__NEXTGEN__) { lineage = window.__NEXTGEN__.lineage; stats = window.__NEXTGEN__.stats; }
+        else {
+          [lineage, stats] = await Promise.all([
+            fetch("./data/lineage.json").then((r) => r.json()).catch(() => lineage),
+            fetch("./data/stats.json").then((r) => r.json()).catch(() => stats)
+          ]);
+        }
+        render();
+      })();
+    })();
+  </script>
+</body>
+</html>

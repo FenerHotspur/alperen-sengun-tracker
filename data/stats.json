@@ -330,7 +330,11 @@
       "ftm": 4,
       "fta": 5,
       "pm": 22,
-      "eff": 29
+      "eff": 29,
+      "scout_tags": [
+        "POINT-CENTER",
+        "HIGH-EFFICIENCY"
+      ]
     },
     {
       "id": "2026-12-17-MIL",
@@ -357,7 +361,10 @@
       "ftm": 3,
       "fta": 6,
       "pm": 21,
-      "eff": 24
+      "eff": 24,
+      "scout_tags": [
+        "HIGH-EFFICIENCY"
+      ]
     },
     {
       "id": "2026-12-15-NYK",
@@ -384,7 +391,10 @@
       "ftm": null,
       "fta": null,
       "pm": null,
-      "eff": null
+      "eff": null,
+      "scout_tags": [
+        "DNP"
+      ]
     },
     {
       "id": "2026-12-14-CHI",
@@ -411,7 +421,11 @@
       "ftm": 0,
       "fta": 0,
       "pm": 5,
-      "eff": 23
+      "eff": 23,
+      "scout_tags": [
+        "DOUBLE-DOUBLE",
+        "POINT-CENTER"
+      ]
     },
     {
       "id": "2026-12-11-LAC",
@@ -438,7 +452,11 @@
       "ftm": 5,
       "fta": 7,
       "pm": 12,
-      "eff": 32
+      "eff": 32,
+      "scout_tags": [
+        "TRIPLE-DOUBLE",
+        "POINT-CENTER"
+      ]
     },
     {
       "id": "2026-12-06-PHX",
@@ -465,7 +483,11 @@
       "ftm": 4,
       "fta": 4,
       "pm": 11,
-      "eff": 44
+      "eff": 44,
+      "scout_tags": [
+        "DOUBLE-DOUBLE",
+        "POINT-CENTER"
+      ]
     },
     {
       "id": "2026-12-02-TOR",
@@ -492,7 +514,11 @@
       "ftm": 5,
       "fta": 8,
       "pm": 9,
-      "eff": 26
+      "eff": 26,
+      "scout_tags": [
+        "DOUBLE-DOUBLE",
+        "POINT-CENTER"
+      ]
     },
     {
       "id": "2026-12-01-LAL",
@@ -519,7 +545,11 @@
       "ftm": 6,
       "fta": 8,
       "pm": 9,
-      "eff": 37
+      "eff": 37,
+      "scout_tags": [
+        "POINT-CENTER",
+        "HIGH-EFFICIENCY"
+      ]
     },
     {
       "id": "2026-11-29-PHI",
@@ -546,7 +576,10 @@
       "ftm": 3,
       "fta": 3,
       "pm": 16,
-      "eff": 29
+      "eff": 29,
+      "scout_tags": [
+        "HIGH-EFFICIENCY"
+      ]
     },
     {
       "id": "2026-11-26-PHX",
@@ -573,7 +606,11 @@
       "ftm": 2,
       "fta": 6,
       "pm": 11,
-      "eff": 33
+      "eff": 33,
+      "scout_tags": [
+        "TRIPLE-DOUBLE",
+        "POINT-CENTER"
+      ]
     }
   ],
   "comparison_players": [

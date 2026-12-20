@@ -36,6 +36,9 @@ jobs:
       - name: Update statistics safely
         run: python3 scripts/update_stats.py
 
+      - name: Generate scout tags
+        run: python3 scripts/scout_tags.py
+
       - name: Validate updated JSON
         run: python3 -m json.tool data/stats.json > /dev/null
 

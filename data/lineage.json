@@ -1,0 +1,230 @@
+{
+  "updated_at": "2026-12-20T19:40:00Z",
+  "source_note": "Historical summaries grounded in official NBA, Basketball Reference, and FIBA public records. Editorial parallels reflect qualitative stylistic analysis.",
+  "eras_comparison": [
+    {
+      "metric_en": "Game Pace & Possessions",
+      "metric_tr": "Oyun Temposu ve Hücum Sayısı",
+      "era_90s_en": "Slower half-court pace (~90–96 poss/game). Heavy focus on post entry and clock management.",
+      "era_90s_tr": "Daha yavaş yarı saha temposu (~90–96 hücum/maç). Post girişine ve saat yönetimine odaklı.",
+      "modern_en": "Higher transition pace (~98–101 poss/game) with early offense and pace-and-space sets.",
+      "modern_tr": "Daha yüksek geçiş hücumu temposu (~98–101 hücum/maç), erken hücum ve geniş alan paylaşımı."
+    },
+    {
+      "metric_en": "Three-Point Volume",
+      "metric_tr": "Üç Sayılık Atış Hacmi",
+      "era_90s_en": "Low volume (~9–16 3PA/game). Mostly specialists and kick-outs from dominant centers.",
+      "era_90s_tr": "Düşük hacim (~9–16 üçlük/maç). Çoğunlukla uzman şutörler ve pivot pasları.",
+      "modern_en": "High volume (~35+ 3PA/game). Stretch bigs and five-out spacing dominate.",
+      "modern_tr": "Yüksek hacim (~35+ üçlük/maç). Şutör uzunlar ve beşli açık diziliş belirleyici."
+    },
+    {
+      "metric_en": "Defensive Rules",
+      "metric_tr": "Savunma Kuralları",
+      "era_90s_en": "Illegal defense rules prohibited soft zone; hand-checking allowed physical perimeter pressure.",
+      "era_90s_tr": "Alan savunması yasaktı; hand-checking fiziksel dış baskıya izin veriyordu.",
+      "modern_en": "Legal zone/help concepts, defensive 3-second rule, and no hand-checking reward movement & passing.",
+      "modern_tr": "Yardım/alan savunması serbest, savunma 3 saniye kuralı var; topsuz hareket ve pas ödüllendirilir."
+    },
+    {
+      "metric_en": "Role of the Center",
+      "metric_tr": "Pivotun Rolü",
+      "era_90s_en": "Low-block scoring anchors and rim protectors (Olajuwon, Robinson, Ewing, Shaq).",
+      "era_90s_tr": "Alçak post skor liderleri ve pota koruyucular (Olajuwon, Robinson, Ewing, Shaq).",
+      "modern_en": "Offensive hubs making reads from the elbow, short roll, and DHO (Jokić, Sabonis, Şengün).",
+      "modern_tr": "Dirsek, kısa devrilme ve elden pas (DHO) kararlarını yöneten hücum merkezleri (Jokić, Sabonis, Şengün)."
+    }
+  ],
+  "legends": [
+    {
+      "id": "hakeem-olajuwon",
+      "name": "Hakeem Olajuwon",
+      "group": "rockets",
+      "era": "1984–2002",
+      "identity": "Houston Rockets · Center · Hall of Fame",
+      "plate": "./assets/plate-rockets-post.jpg",
+      "highlights_en": "2× NBA Champion, 2× Finals MVP, 1994 MVP, 2× DPOY, 12× All-Star.",
+      "highlights_tr": "2× NBA Şampiyonu, 2× Final MVP, 1994 MVP, 2× Yılın Savunmacısı, 12× All-Star.",
+      "echo_en": "Patience, pivot footwork, fakes, and counter-moves in the Houston paint directly inspired Alperen's post artistry.",
+      "echo_tr": "Houston boyalı alanındaki sabır, pivot ayak oyunları ve sahte hareketler Alperen'in post sanatının temel ilham kaynağıdır.",
+      "source_url": "https://www.basketball-reference.com/players/o/olajuha01.html"
+    },
+    {
+      "id": "yao-ming",
+      "name": "Yao Ming",
+      "group": "rockets",
+      "era": "2002–2011",
+      "identity": "Houston Rockets · China · Hall of Fame",
+      "plate": "./assets/plate-rockets-post.jpg",
+      "highlights_en": "8× NBA All-Star, 5× All-NBA selection, global bridge between Asia and Houston.",
+      "highlights_tr": "8× NBA All-Star, 5× All-NBA seçimi, Asya ile Houston arasındaki küresel köprü.",
+      "echo_en": "Soft touch around the rim, high-IQ post passing, and carrying an entire nation's basketball hopes in Houston.",
+      "echo_tr": "Pota çevresindeki yumuşak dokunuş, yüksek oyun zekâlı paslar ve Houston'da koca bir ülkenin beklentisini taşıma kültürü.",
+      "source_url": "https://www.basketball-reference.com/players/m/mingya01.html"
+    },
+    {
+      "id": "mehmet-okur",
+      "name": "Mehmet Okur",
+      "group": "turkiye",
+      "era": "2002–2012",
+      "identity": "Türkiye · Utah Jazz / Detroit Pistons",
+      "plate": "./assets/plate-turkish-legacy.jpg",
+      "highlights_en": "2004 NBA Champion (Pistons), 2007 NBA All-Star — first Turkish player selected to an NBA All-Star Game.",
+      "highlights_tr": "2004 NBA Şampiyonu (Pistons), 2007 NBA All-Star — NBA All-Star seçilen ilk Türk basketbolcu.",
+      "echo_en": "Opened the All-Star door for Turkish big men and pioneered outside-in floor spacing for centers.",
+      "echo_tr": "Türk uzunlar için All-Star kapısını açtı ve dış şut tehdidi olan pivot anlayışının öncüsü oldu.",
+      "source_url": "https://www.basketball-reference.com/players/o/okurme01.html"
+    },
+    {
+      "id": "hidayet-turkoglu",
+      "name": "Hidayet Türkoğlu",
+      "group": "turkiye",
+      "era": "2000–2015",
+      "identity": "Türkiye · Orlando Magic / Sacramento Kings",
+      "plate": "./assets/plate-turkish-legacy.jpg",
+      "highlights_en": "2008 NBA Most Improved Player, 2009 NBA Finals appearance, EuroBasket 2001 & 2010 FIBA World Cup silver.",
+      "highlights_tr": "2008 NBA En Çok Gelişme Gösteren Oyuncu, 2009 NBA Finali, EuroBasket 2001 ve 2010 Dünya Kupası gümüş madalya.",
+      "echo_en": "Showed Turkish frontcourt players can orchestrate half-court offense with pick-and-roll vision and fearless passing.",
+      "echo_tr": "Türk ön alan oyuncularının ikili oyun görüşü ve cesur paslarla yarı saha hücumunu yönetebileceğini kanıtladı.",
+      "source_url": "https://www.basketball-reference.com/players/t/turkohe01.html"
+    },
+    {
+      "id": "ersan-ilyasova",
+      "name": "Ersan İlyasova",
+      "group": "turkiye",
+      "era": "2006–2021",
+      "identity": "Türkiye · Milwaukee Bucks",
+      "plate": "./assets/plate-turkish-legacy.jpg",
+      "highlights_en": "13 NBA seasons, renowned floor spacer and elite charge-drawer across seven franchises.",
+      "highlights_tr": "13 NBA sezonu, güvenilir alan açıcı şutör ve hücum faulü alma ustası.",
+      "echo_en": "Relentless positioning, rebounding instincts, and selfless winning habits for both club and Turkish national team.",
+      "echo_tr": "Yorulmayan pozisyon bilgisi, ribaund sezgisi ve hem kulüpte hem milli takımda özverili kazanma alışkanlığı.",
+      "source_url": "https://www.basketball-reference.com/players/i/ilyaser01.html"
+    },
+    {
+      "id": "arvydas-sabonis",
+      "name": "Arvydas Sabonis",
+      "group": "europe",
+      "era": "1981–2003",
+      "identity": "Lithuania · Portland Trail Blazers · Hall of Fame",
+      "plate": "./assets/plate-european-vision.jpg",
+      "highlights_en": "1988 Olympic Gold, 2× EuroLeague / Euroscar honors, revolutionary 7'3\" passer and shooter.",
+      "highlights_tr": "1988 Olimpiyat Altını, 2.21 boyunda devrim niteliğinde pasör ve şutör efsanesi.",
+      "echo_en": "The blueprint of the European passing center — seeing backdoor cutters seconds before defenders react.",
+      "echo_tr": "Avrupalı pasör pivot ekolünün temel taşı — savunma tepki vermeden önce topsuz kesmeleri görebilme sanatı.",
+      "source_url": "https://www.basketball-reference.com/players/s/sabonar01.html"
+    },
+    {
+      "id": "pau-gasol",
+      "name": "Pau Gasol",
+      "group": "europe",
+      "era": "2001–2019",
+      "identity": "Spain · Los Angeles Lakers · Hall of Fame",
+      "plate": "./assets/plate-european-vision.jpg",
+      "highlights_en": "2× NBA Champion, 6× All-Star, 2002 Rookie of the Year, FIBA World Cup Champion.",
+      "highlights_tr": "2× NBA Şampiyonu, 6× All-Star, 2002 Yılın Çaylağı, FIBA Dünya Şampiyonu.",
+      "echo_en": "High-post decision making, crisp elbow touch passes, and graceful ambidextrous finishing inside.",
+      "echo_tr": "Yüksek post karar verme becerisi, dirsekte tek dokunuş paslar ve iki elle pota altı bitiriciliği.",
+      "source_url": "https://www.basketball-reference.com/players/g/gasolpa01.html"
+    },
+    {
+      "id": "dirk-nowitzki",
+      "name": "Dirk Nowitzki",
+      "group": "europe",
+      "era": "1998–2019",
+      "identity": "Germany · Dallas Mavericks · Hall of Fame",
+      "plate": "./assets/plate-european-vision.jpg",
+      "highlights_en": "2011 NBA Champion & Finals MVP, 2007 NBA MVP, 14× All-Star, 31,560 career points.",
+      "highlights_tr": "2011 NBA Şampiyonu ve Final MVP, 2007 MVP, 14× All-Star, 31.560 kariyer sayısı.",
+      "echo_en": "Demonstrated that a European cornerstone can lead an NBA franchise to a title through craft, balance, and poise.",
+      "echo_tr": "Bir Avrupalı liderin ustalık, denge ve soğukkanlılıkla bir NBA takımını şampiyonluğa taşıyabileceğini gösterdi.",
+      "source_url": "https://www.basketball-reference.com/players/n/nowitdi01.html"
+    },
+    {
+      "id": "nikola-jokic",
+      "name": "Nikola Jokić",
+      "group": "europe",
+      "era": "2015–Present",
+      "identity": "Serbia · Denver Nuggets",
+      "plate": "./assets/plate-nextgen-lab.jpg",
+      "highlights_en": "2023 NBA Champion & Finals MVP, 3× NBA MVP, modern point-center standard.",
+      "highlights_tr": "2023 NBA Şampiyonu ve Final MVP, 3× NBA MVP, modern point-center standardı.",
+      "echo_en": "Contemporary benchmark for hub playmaking, manipulation of help defenders, and soft-touch scoring efficiency.",
+      "echo_tr": "Hücum merkezi oyun kuruculuğu, yardım savunmasını yönlendirme ve yumuşak bitiriş verimliliğinde günümüz referansı.",
+      "source_url": "https://www.basketball-reference.com/players/j/jokicni01.html"
+    },
+    {
+      "id": "michael-jordan",
+      "name": "Michael Jordan",
+      "group": "jordan-era",
+      "era": "1984–2003",
+      "identity": "Chicago Bulls · Hall of Fame",
+      "plate": "./assets/plate-jordan-era.jpg",
+      "highlights_en": "6× NBA Champion, 6× Finals MVP, 5× NBA MVP, 10× Scoring Champion.",
+      "highlights_tr": "6× NBA Şampiyonu, 6× Final MVP, 5× NBA MVP, 10× Sayı Kralı.",
+      "echo_en": "The competitive and footwork standard of the 1990s — mastering the midrange post pivot and global stage.",
+      "echo_tr": "1990'ların rekabet ve ayak oyunu standardı — orta mesafe post pivotu ve küresel sahne ustalığı.",
+      "source_url": "https://www.basketball-reference.com/players/j/jordami01.html"
+    },
+    {
+      "id": "scottie-pippen",
+      "name": "Scottie Pippen",
+      "group": "jordan-era",
+      "era": "1987–2004",
+      "identity": "Chicago Bulls · Hall of Fame",
+      "plate": "./assets/plate-jordan-era.jpg",
+      "highlights_en": "6× NBA Champion, 7× All-Star, 8× All-Defensive First Team, original point-forward icon.",
+      "highlights_tr": "6× NBA Şampiyonu, 7× All-Star, 8× En İyi Savunma Beşi, öncü point-forward ikonu.",
+      "echo_en": "Proved elite playmaking and defensive reading belong to every position, not only traditional point guards.",
+      "echo_tr": "Üst düzey oyun kuruculuk ve savunma okumanın sadece klasik gardlara ait olmadığını kanıtladı.",
+      "source_url": "https://www.basketball-reference.com/players/p/pippesc01.html"
+    },
+    {
+      "id": "david-robinson",
+      "name": "David Robinson",
+      "group": "jordan-era",
+      "era": "1989–2003",
+      "identity": "San Antonio Spurs · Hall of Fame",
+      "plate": "./assets/plate-jordan-era.jpg",
+      "highlights_en": "2× NBA Champion, 1995 NBA MVP, 1992 DPOY, 10× All-Star.",
+      "highlights_tr": "2× NBA Şampiyonu, 1995 NBA MVP, 1992 Yılın Savunmacısı, 10× All-Star.",
+      "echo_en": "Exemplifies two-way discipline and mobility that defined the golden era of 1990s NBA centers.",
+      "echo_tr": "1990'ların altın pivot çağını tanımlayan çift yönlü disiplin ve hareketliliği temsil eder.",
+      "source_url": "https://www.basketball-reference.com/players/r/robinda01.html"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms-pts-7000",
+      "label_en": "7,000 Career NBA Points",
+      "label_tr": "7.000 Kariyer NBA Sayısı",
+      "current": 6604,
+      "target": 7000,
+      "unit": "PTS"
+    },
+    {
+      "id": "ms-reb-3500",
+      "label_en": "3,500 Career NBA Rebounds",
+      "label_tr": "3.500 Kariyer NBA Ribaundu",
+      "current": 3305,
+      "target": 3500,
+      "unit": "REB"
+    },
+    {
+      "id": "ms-ast-2000",
+      "label_en": "2,000 Career NBA Assists",
+      "label_tr": "2.000 Kariyer NBA Asisti",
+      "current": 1790,
+      "target": 2000,
+      "unit": "AST"
+    },
+    {
+      "id": "ms-td-20",
+      "label_en": "20 Career NBA Triple-Doubles",
+      "label_tr": "20 Kariyer NBA Triple-Double",
+      "current": 15,
+      "target": 20,
+      "unit": "TD"
+    }
+  ]
+}
