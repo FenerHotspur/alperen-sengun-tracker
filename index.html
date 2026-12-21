@@ -845,6 +845,9 @@
 
       // Game Center Timeline
       const games = data.recent_games;
+      const nv = (v) => v ?? "—";
+      // "a/b", or a single dash when neither half is available
+      const pair = (a, b, f = (x, y) => `${x}/${y}`) => (a == null && b == null) ? "—" : f(nv(a), nv(b));
       const rail = document.getElementById("tl-rail");
       const showGame = (i) => {
         const g = games[i];
@@ -856,21 +859,21 @@
         document.getElementById("tl-detail").innerHTML = `
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <strong style="font-size:16px;">${g.date} · ${g.home ? "vs." : "@"} ${g.opponent} (${g.competition})</strong>
-            <span style="color:var(--red-soft);font-weight:700;">${g.score || "Final"} · ${g.min} MIN</span>
+            <span style="color:var(--red-soft);font-weight:700;">${g.score || "Final"} · ${nv(g.min)} MIN</span>
           </div>
           <div class="tl-stats">
-            <div class="tl-stat"><div class="v">${g.pts}</div><div class="l">PTS</div></div>
-            <div class="tl-stat"><div class="v">${g.reb}</div><div class="l">REB (${g.oreb}O/${g.dreb}D)</div></div>
-            <div class="tl-stat"><div class="v">${g.ast}</div><div class="l">AST</div></div>
-            <div class="tl-stat"><div class="v">${g.fgm}/${g.fga}</div><div class="l">FG (${g.fg_pct}%)</div></div>
-            <div class="tl-stat"><div class="v">${g.tpm}/${g.tpa}</div><div class="l">3PT</div></div>
-            <div class="tl-stat"><div class="v">${g.ftm}/${g.fta}</div><div class="l">FT</div></div>
-            <div class="tl-stat"><div class="v">${g.stl}/${g.blk}</div><div class="l">STL/BLK</div></div>
-            <div class="tl-stat"><div class="v">${g.pm >= 0 ? "+" + g.pm : g.pm}</div><div class="l">+/-</div></div>
-            <div class="tl-stat"><div class="v">${g.eff}</div><div class="l">EFF</div></div>
+            <div class="tl-stat"><div class="v">${nv(g.pts)}</div><div class="l">PTS</div></div>
+            <div class="tl-stat"><div class="v">${nv(g.reb)}</div><div class="l">REB (${pair(g.oreb, g.dreb, (o, d) => `${o}O/${d}D`)})</div></div>
+            <div class="tl-stat"><div class="v">${nv(g.ast)}</div><div class="l">AST</div></div>
+            <div class="tl-stat"><div class="v">${pair(g.fgm, g.fga)}</div><div class="l">FG (${g.fg_pct == null ? "—" : g.fg_pct + "%"})</div></div>
+            <div class="tl-stat"><div class="v">${pair(g.tpm, g.tpa)}</div><div class="l">3PT</div></div>
+            <div class="tl-stat"><div class="v">${pair(g.ftm, g.fta)}</div><div class="l">FT</div></div>
+            <div class="tl-stat"><div class="v">${pair(g.stl, g.blk)}</div><div class="l">STL/BLK</div></div>
+            <div class="tl-stat"><div class="v">${g.pm == null ? "—" : g.pm >= 0 ? "+" + g.pm : g.pm}</div><div class="l">+/-</div></div>
+            <div class="tl-stat"><div class="v">${nv(g.eff)}</div><div class="l">EFF</div></div>
           </div>`;
       };
-      rail.innerHTML = games.map((g, i) => `<button class="tl-chip ${i === 0 ? "active" : ""}" data-i="${i}"><div class="d">${g.date}</div><div class="o">${g.home ? "vs" : "@"} ${g.opponent.split(" ").pop()}</div><div class="s">${g.dnp ? "DNP" : `${g.pts} PTS · ${g.reb} REB · ${g.ast} AST`}</div></button>`).join("");
+      rail.innerHTML = games.map((g, i) => `<button class="tl-chip ${i === 0 ? "active" : ""}" data-i="${i}"><div class="d">${g.date}</div><div class="o">${g.home ? "vs" : "@"} ${g.opponent.split(" ").pop()}</div><div class="s">${g.dnp ? "DNP" : `${nv(g.pts)} PTS · ${nv(g.reb)} REB · ${nv(g.ast)} AST`}</div></button>`).join("");
       rail.querySelectorAll(".tl-chip").forEach(c => c.addEventListener("click", () => showGame(Number(c.dataset.i))));
       showGame(0);
 
