@@ -38,7 +38,7 @@ HEADERS = {
 MAX_LOG_ENTRIES = 30
 TIMEOUT_SEC = 25
 MAX_RETRIES = 3
-MAX_RECENT_GAMES = 25
+MAX_RECENT_GAMES = 85  # Full regular season + NBA Cup final; a lower cap re-counts trimmed games as new
 
 
 def atomic_write_json(path: Path, payload: Any) -> None:
@@ -258,48 +258,89 @@ def parse_gamelog_games(gl_payload: dict[str, Any]) -> list[dict[str, Any]]:
     return unique_games
 
 
-def merge_recent_games(existing: list[dict[str, Any]], fetched: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int, int]:
-    """Merge fetched gamelog entries into existing recent_games, preserving enriched fields (oreb, dreb, pm, competition)."""
-    by_id: dict[str, dict[str, Any]] = {}
-    by_date_opp: dict[tuple[str, str], dict[str, Any]] = {}
+def _days_apart(a: Any, b: Any) -> int | None:
+    try:
+        return abs((dt.date.fromisoformat(str(a)) - dt.date.fromisoformat(str(b))).days)
+    except ValueError:
+        return None
 
-    for g in existing:
-        if g.get("espn_event_id"):
-            by_id[str(g["espn_event_id"])] = g
-        by_date_opp[(str(g.get("date", "")), str(g.get("opponent", "")).lower())] = g
+
+def match_legacy_games(
+    legacy: list[dict[str, Any]], fetched: list[dict[str, Any]]
+) -> dict[int, dict[str, Any]]:
+    """Pair rows lacking an espn_event_id with ESPN games: same opponent, exact date first, then +/-1 day.
+
+    Legacy rows may carry the Türkiye (TRT) date while ESPN reports the previous day.
+    Returns {index in fetched: legacy row}; each row and each game is used at most once.
+    """
+    pairs: dict[int, dict[str, Any]] = {}
+    used: set[int] = set()
+    for tolerance in (0, 1):
+        for idx, fg in enumerate(fetched):
+            if idx in pairs:
+                continue
+            for li, lg in enumerate(legacy):
+                if li in used or str(lg.get("opponent", "")).lower() != fg["opponent"].lower():
+                    continue
+                # A DNP row on a neighbouring date is a different game from one he played in
+                if tolerance and bool(lg.get("dnp")) != bool(fg.get("dnp")):
+                    continue
+                if _days_apart(lg.get("date"), fg["date"]) == tolerance:
+                    pairs[idx] = lg
+                    used.add(li)
+                    break
+    return pairs
+
+
+def merge_recent_games(existing: list[dict[str, Any]], fetched: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int, int]:
+    """Merge fetched gamelog entries into existing recent_games, preserving enriched fields (oreb, dreb, pm, competition).
+
+    Returns (games, new_count, updated_count). new_count only covers games later than the
+    newest stored one; older games that were missing are backfilled without counting as new.
+    """
+    by_id = {str(g["espn_event_id"]): g for g in existing if g.get("espn_event_id")}
+    legacy = [g for g in existing if not g.get("espn_event_id")]
+    legacy_match = match_legacy_games(legacy, fetched)
+    newest_existing = max((str(g.get("date", "")) for g in existing), default="")
 
     new_count = 0
     updated_count = 0
     merged: list[dict[str, Any]] = []
-    used_existing_keys: set[tuple[str, str]] = set()
+    consumed: set[int] = set()
 
-    for fg in fetched:
-        dk = (fg["date"], fg["opponent"].lower())
-        match = by_id.get(str(fg.get("espn_event_id", ""))) or by_date_opp.get(dk)
-        if match:
-            used_existing_keys.add((str(match.get("date", "")), str(match.get("opponent", "")).lower()))
-            combined = dict(match)
-            before = json.dumps(combined, sort_keys=True)
-            # Update core box-score & metadata fields while preserving non-null enriched fields
-            for k in ("espn_event_id", "score", "min", "pts", "reb", "ast", "stl", "blk", "tov", "fgm", "fga", "fg_pct", "tpm", "tpa", "ftm", "fta"):
-                if fg.get(k) is not None and (k != "score" or fg.get(k)):
-                    combined[k] = fg[k]
-            if combined.get("eff") is None and fg.get("eff") is not None:
-                combined["eff"] = fg["eff"]
-            if fg.get("dnp") is False:
-                combined["dnp"] = False
-            if json.dumps(combined, sort_keys=True) != before:
-                updated_count += 1
-            merged.append(combined)
-        else:
-            new_count += 1
+    for idx, fg in enumerate(fetched):
+        tracked = by_id.get(str(fg.get("espn_event_id") or ""))
+        old = legacy_match.get(idx)
+        base = tracked or old
+        if base is None:
+            if fg["date"] > newest_existing:
+                new_count += 1
             merged.append(fg)
+            continue
 
-    # Preserve any older existing games (e.g., DNP records not returned in ESPN gamelog)
-    for g in existing:
-        dk = (str(g.get("date", "")), str(g.get("opponent", "")).lower())
-        if dk not in used_existing_keys:
-            merged.append(g)
+        combined = dict(base)
+        if tracked is not None:
+            consumed.add(id(tracked))
+        if old is not None:
+            consumed.add(id(old))
+            # Absorb the legacy duplicate: keep only values the ESPN row does not have
+            for k, v in old.items():
+                if combined.get(k) is None and v is not None:
+                    combined[k] = v
+        # Update core box-score & metadata fields while preserving non-null enriched fields
+        for k in ("id", "espn_event_id", "date", "score", "min", "pts", "reb", "ast", "stl", "blk", "tov", "fgm", "fga", "fg_pct", "tpm", "tpa", "ftm", "fta"):
+            if fg.get(k) is not None and (k != "score" or fg.get(k)):
+                combined[k] = fg[k]
+        if combined.get("eff") is None and fg.get("eff") is not None:
+            combined["eff"] = fg["eff"]
+        if fg.get("dnp") is False:
+            combined["dnp"] = False
+        if combined != base:
+            updated_count += 1
+        merged.append(combined)
+
+    # Preserve any other existing games (e.g., DNP records not returned in ESPN gamelog)
+    merged.extend(g for g in existing if id(g) not in consumed)
 
     merged.sort(key=lambda x: str(x.get("date", "")), reverse=True)
     return merged[:MAX_RECENT_GAMES], new_count, updated_count
