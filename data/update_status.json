@@ -1,13 +1,15 @@
 {
-  "overall_health": "pending_first_live_run",
-  "last_attempted_update": null,
-  "last_successful_update": "2026-12-20T00:00:00Z",
-  "current_season": "2026\u201327",
-  "data_freshness": "baseline_snapshot",
-  "games_processed": 25,
-  "new_games_added": 0,
+  "overall_health": "healthy",
+  "last_attempted_update": "2026-12-21T09:34:17Z",
+  "last_successful_update": "2026-12-21T09:34:17Z",
+  "current_season": "2026–27",
+  "data_freshness": "fresh",
+  "games_processed": 26,
+  "new_games_added": 18,
+  "games_enriched": 8,
   "sources": {
-    "espn_nba_api": "configured_pending_run",
+    "espn_nba_stats": "ok",
+    "espn_nba_gamelog": "ok",
     "google_sports_data": "verified_baseline"
   },
   "last_error": null

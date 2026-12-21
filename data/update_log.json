@@ -1,9 +1,16 @@
 [
   {
+    "timestamp": "2026-12-21T09:34:17Z",
+    "status": "updated",
+    "games_processed": 26,
+    "new_records": 18,
+    "message": "ESPN sync (healthy): 26 GP, 26 gamelog entries, +18 new, 8 enriched."
+  },
+  {
     "timestamp": "2026-12-20T00:00:00Z",
     "status": "baseline",
     "games_processed": 25,
     "new_records": 0,
-    "message": "Initialized Ultimate NBA Intelligence Platform with verified 2026\u201327 stats, 10 game logs, 6 comparison peers, and all 24 historical records."
+    "message": "Initialized Ultimate NBA Intelligence Platform with verified 2026–27 stats, 10 game logs, 6 comparison peers, and all 24 historical records."
   }
 ]

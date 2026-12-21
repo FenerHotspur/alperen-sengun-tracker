@@ -2,8 +2,11 @@ name: Update Alperen Sengun Stats
 
 on:
   schedule:
-    # Daily at 08:00 UTC (11:00 TRT)
+    # Daily comprehensive check at 08:00 UTC (11:00 TRT)
     - cron: "0 8 * * *"
+    # Post-game NBA night checks (US evening games finishing in morning TRT)
+    - cron: "30 4 * * *"
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +20,7 @@ jobs:
   update-stats:
     name: Fetch, Validate & Commit Stats
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: write
 
@@ -33,29 +36,34 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Update statistics safely
+      - name: Update statistics & game logs safely
         run: python3 scripts/update_stats.py
 
       - name: Generate scout tags
         run: python3 scripts/scout_tags.py
 
-      - name: Validate updated JSON
-        run: python3 -m json.tool data/stats.json > /dev/null
-
-      - name: Commit and push only if stats changed
+      - name: Validate updated JSON files
         run: |
-          if git diff --quiet -- data/stats.json; then
-            echo "No changes in data/stats.json. Skipping commit."
+          python3 -m json.tool data/stats.json > /dev/null
+          python3 -m json.tool data/update_status.json > /dev/null
+          python3 -m json.tool data/update_log.json > /dev/null
+
+      - name: Commit and push only if stats or status changed
+        run: |
+          TARGETS="data/stats.json data/update_status.json data/update_log.json"
+          if git diff --quiet -- $TARGETS && \
+             [ -z "$(git ls-files --others --exclude-standard -- $TARGETS)" ]; then
+            echo "No changes in stats or status files. Skipping commit."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json
+          git add $TARGETS
           if git diff --cached --quiet; then
             echo "Nothing staged. Skipping commit."
             exit 0
           fi
 
-          git commit -m "chore: auto-update Alperen Sengun stats ($(date -u +%Y-%m-%d)) [skip ci]"
+          git commit -m "chore: auto-update Alperen Sengun stats & game logs ($(date -u +%Y-%m-%d))"
           git push origin main
