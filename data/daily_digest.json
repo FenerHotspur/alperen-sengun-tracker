@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T22:49:54Z",
-  "utc_date": "2026-12-20",
-  "utc_day_of_year": 354,
+  "generated_at": "2026-12-21T01:56:48Z",
+  "utc_date": "2026-12-21",
+  "utc_day_of_year": 355,
   "source_policy": "Derived solely from verified repository archives (data/humanity_archive.json and data/stats.json). No fabricated live stats.",
   "forgotten_legend_of_the_day": {
-    "id": "tex-winter",
-    "name": "Tex Winter",
-    "collection": "architects",
-    "period": "1947–2008",
-    "role": "Coach · Strategist",
-    "source_url": "https://www.hoophall.com/hall-of-famers/tex-winter/",
-    "why_en": "The modern read-and-react offense, split-action, and high-post hub owe a profound debt to Tex Winter's geometry.",
-    "why_tr": "Modern oku-tepki ver hücumu, split-action ve yüksek post merkezi oyunları Tex Winter'ın geometrisine çok şey borçludur."
+    "id": "boris-stankovic",
+    "name": "Borislav Stanković",
+    "collection": "behind-the-game",
+    "period": "1946–2002",
+    "role": "Administrator · Builder",
+    "source_url": "https://www.hoophall.com/hall-of-famers/borislav-stankovic/",
+    "why_en": "The modern international game — where players from Türkiye, Serbia, France, and the US share one stage — was built behind the scenes by administrators like Stanković.",
+    "why_tr": "Türkiye, Sırbistan, Fransa ve ABD'den oyuncuların aynı sahneyi paylaştığı modern küresel oyun Stanković gibi yöneticilerin eseridir."
   },
   "history_milestone_of_the_day": {
-    "year": "1976",
-    "en": "Women's basketball debuts at the Montreal Olympics; Lusia Harris scores the first points.",
-    "tr": "Kadın basketbolu Montreal Olimpiyatları'na girdi; ilk sayıyı Lusia Harris attı."
+    "year": "1979",
+    "en": "The NBA adopts the three-point line; FIBA follows globally in 1984.",
+    "tr": "NBA üç sayı çizgisini kabul etti; FIBA 1984'te küresel olarak izledi."
   },
   "alperen_latest_verified": {
     "stats_updated_at": "2026-12-19",
