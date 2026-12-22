@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T18:58:14Z",
-  "utc_date": "2026-12-21",
-  "utc_day_of_year": 355,
+  "generated_at": "2026-12-22T16:47:13Z",
+  "utc_date": "2026-12-22",
+  "utc_day_of_year": 356,
   "source_policy": "Derived solely from verified repository archives (data/humanity_archive.json and data/stats.json). No fabricated live stats.",
   "forgotten_legend_of_the_day": {
-    "id": "boris-stankovic",
-    "name": "Borislav Stanković",
-    "collection": "behind-the-game",
-    "period": "1946–2002",
-    "role": "Administrator · Builder",
-    "source_url": "https://www.hoophall.com/hall-of-famers/borislav-stankovic/",
-    "why_en": "The modern international game — where players from Türkiye, Serbia, France, and the US share one stage — was built behind the scenes by administrators like Stanković.",
-    "why_tr": "Türkiye, Sırbistan, Fransa ve ABD'den oyuncuların aynı sahneyi paylaştığı modern küresel oyun Stanković gibi yöneticilerin eseridir."
+    "id": "bobby-jones",
+    "name": "Bobby Jones",
+    "collection": "unsung-heroes",
+    "period": "1974–1986",
+    "role": "Forward · Defender",
+    "source_url": "https://www.hoophall.com/hall-of-famers/bobby-jones/",
+    "why_en": "Winning teams are rarely built by scorers alone — Bobby Jones embodied selfless defense and humility.",
+    "why_tr": "Şampiyon takımlar yalnızca skorerlerle kurulmaz; Bobby Jones özverili savunmanın ve alçakgönüllülüğün simgesiydi."
   },
   "history_milestone_of_the_day": {
-    "year": "1979",
-    "en": "The NBA adopts the three-point line; FIBA follows globally in 1984.",
-    "tr": "NBA üç sayı çizgisini kabul etti; FIBA 1984'te küresel olarak izledi."
+    "year": "1992",
+    "en": "Global integration accelerates as NBA and international legends share the Olympic stage.",
+    "tr": "NBA ve uluslararası efsanelerin Olimpiyat sahnesini paylaşmasıyla küreselleşme hızlandı."
   },
   "alperen_latest_verified": {
     "stats_updated_at": "2026-12-21",
