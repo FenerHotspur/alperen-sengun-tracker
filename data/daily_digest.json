@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T16:47:13Z",
-  "utc_date": "2026-12-22",
-  "utc_day_of_year": 356,
+  "generated_at": "2026-12-23T15:38:22Z",
+  "utc_date": "2026-12-23",
+  "utc_day_of_year": 357,
   "source_policy": "Derived solely from verified repository archives (data/humanity_archive.json and data/stats.json). No fabricated live stats.",
   "forgotten_legend_of_the_day": {
-    "id": "bobby-jones",
-    "name": "Bobby Jones",
-    "collection": "unsung-heroes",
-    "period": "1974–1986",
-    "role": "Forward · Defender",
-    "source_url": "https://www.hoophall.com/hall-of-famers/bobby-jones/",
-    "why_en": "Winning teams are rarely built by scorers alone — Bobby Jones embodied selfless defense and humility.",
-    "why_tr": "Şampiyon takımlar yalnızca skorerlerle kurulmaz; Bobby Jones özverili savunmanın ve alçakgönüllülüğün simgesiydi."
+    "id": "george-mikan",
+    "name": "George Mikan",
+    "collection": "before-their-time",
+    "period": "1946–1956",
+    "role": "Center · Pioneer",
+    "source_url": "https://www.hoophall.com/hall-of-famers/george-mikan/",
+    "why_en": "Long before modern footwork training videos, Mikan literally wrote the drill every post player still learns first.",
+    "why_tr": "Modern antrenman videolarından çok önce Mikan, bugün her uzunun ilk öğrendiği egzersizi yarattı."
   },
   "history_milestone_of_the_day": {
-    "year": "1992",
-    "en": "Global integration accelerates as NBA and international legends share the Olympic stage.",
-    "tr": "NBA ve uluslararası efsanelerin Olimpiyat sahnesini paylaşmasıyla küreselleşme hızlandı."
+    "year": "2007",
+    "en": "Mehmet Okur becomes the first Turkish player selected as an NBA All-Star.",
+    "tr": "Mehmet Okur, NBA All-Star seçilen ilk Türk basketbolcu oldu."
   },
   "alperen_latest_verified": {
     "stats_updated_at": "2026-12-21",
