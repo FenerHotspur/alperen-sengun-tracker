@@ -1,11 +1,11 @@
 {
   "overall_health": "healthy",
-  "last_attempted_update": "2026-12-24T11:51:53Z",
-  "last_successful_update": "2026-12-24T11:51:53Z",
+  "last_attempted_update": "2026-12-24T13:38:02Z",
+  "last_successful_update": "2026-12-24T13:38:02Z",
   "current_season": "2026–27",
   "data_freshness": "fresh",
   "games_processed": 27,
-  "new_games_added": 1,
+  "new_games_added": 0,
   "games_enriched": 0,
   "sources": {
     "espn_nba_stats": "ok",
