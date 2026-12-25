@@ -39,9 +39,6 @@ jobs:
       - name: Update statistics & game logs safely
         run: python3 scripts/update_stats.py
 
-      - name: Update upcoming games
-        run: python3 scripts/update_schedule.py
-
       - name: Generate scout tags
         run: python3 scripts/scout_tags.py
 
@@ -54,7 +51,7 @@ jobs:
 
       - name: Commit and push only if stats or status changed
         run: |
-          TARGETS="data/stats.json data/update_status.json data/update_log.json data/schedule.json"
+          TARGETS="data/stats.json data/update_status.json data/update_log.json"
           if git diff --quiet -- $TARGETS && \
              [ -z "$(git ls-files --others --exclude-standard -- $TARGETS)" ]; then
             echo "No changes in stats or status files. Skipping commit."
