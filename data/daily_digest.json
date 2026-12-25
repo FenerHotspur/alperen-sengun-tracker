@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-24T16:30:40Z",
-  "utc_date": "2026-12-24",
-  "utc_day_of_year": 358,
+  "generated_at": "2026-12-25T16:36:24Z",
+  "utc_date": "2026-12-25",
+  "utc_day_of_year": 359,
   "source_policy": "Derived solely from verified repository archives (data/humanity_archive.json and data/stats.json). No fabricated live stats.",
   "forgotten_legend_of_the_day": {
-    "id": "nevriye-yilmaz",
-    "name": "Naile İvegin & Nevriye Yılmaz",
-    "collection": "international",
-    "period": "1997–2016",
-    "role": "Centers / Forwards · National Pioneers",
-    "source_url": "https://www.fiba.basketball/en/player/122993/nevriye-yilmaz",
-    "why_en": "Honoring Turkish basketball heritage means celebrating the women who carried the crescent onto Olympic courts.",
-    "why_tr": "Türk basketbol mirasını anmak, ay-yıldızı Olimpiyat sahalarına taşıyan kadınları da onurlandırmaktır."
+    "id": "toni-kukoc",
+    "name": "Toni Kukoč",
+    "collection": "before-their-time",
+    "period": "1985–2006",
+    "role": "Point Forward",
+    "source_url": "https://www.hoophall.com/hall-of-famers/toni-kukoc/",
+    "why_en": "Long before modern stretch-fours and point-forwards became standard, Kukoč proved height never limits creativity.",
+    "why_tr": "Modern şutör uzunlar standartlaşmadan önce Kukoč, boyun yaratıcılığı asla sınırlamadığını kanıtladı."
   },
   "history_milestone_of_the_day": {
-    "year": "2010",
-    "en": "Türkiye wins silver at the FIBA World Championship in Istanbul.",
-    "tr": "Türkiye, İstanbul'daki FIBA Dünya Şampiyonası'nda gümüş madalya kazandı."
+    "year": "2020s",
+    "en": "The playmaking center era flourishes globally through Jokić, Sabonis, and Alperen Şengün.",
+    "tr": "Oyun kurucu pivot çağı Jokić, Sabonis ve Alperen Şengün ile küresel ölçekte zirveye ulaşıyor."
   },
   "alperen_latest_verified": {
     "stats_updated_at": "2026-12-24",
