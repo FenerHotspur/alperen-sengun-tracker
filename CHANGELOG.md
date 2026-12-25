@@ -5,6 +5,7 @@
 - `scripts/update_stats.py`: season and career totals, double-doubles and triple-doubles are now derived from the game log (`derive_from_gamelog`, `--derive-only`). They had stopped at 25 games and 15 career triple-doubles.
 - Added `data/schedule.json` (upcoming games to 23 January 2027, UTC tip-off). It has no automatic refresh, see `DATA_SOURCES.md`.
 - Added `data/records_tr.json` (Turkish record texts keyed by the English title) and `data/photos.json` (empty slot for licensed photos).
+- Legends from `data/lineage.json` are listed on the dashboard and linked in the top menu.
 - Removed the estimated player card rating, the empty shot chart and season figures that no source refreshes (plus/minus, offensive and defensive rebounds, efficiency).
 
 ## 2026-12-20 — Lifetime Autonomous System Layer

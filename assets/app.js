@@ -5,7 +5,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 
 const T = {
   en: {
-    skip: "Skip to season", nSeason: "Season", nMiles: "Milestones", nCompare: "Compare", nCareer: "Career", nRecords: "Records",
+    skip: "Skip to season", nSeason: "Season", nMiles: "Milestones", nCompare: "Compare", nCareer: "Career", nRecords: "Records", nLegends: "Legends", hLegends: "The legends before him", legSub: "Rockets greats, Turkish pioneers and the stars his game is measured against.", legMore: "Read the full heritage page",
     pts: "Points", reb: "Rebounds", ast: "Assists", stripHint: "Each bar is one game. Tap or slide across them.",
     win: "Win", loss: "Loss", home: "vs", away: "at", dnp: "Did not play", min: "min", fg: "shooting", avg: "average",
     dd: "Double-double", td: "Triple-double", next: "Next game", d: "days", h: "hours", m: "minutes", started: "Under way. The box score lands here after the game.",
@@ -19,10 +19,10 @@ const T = {
     season: "Season", games: "Games", hRecords: (n) => `${n} records`, all: "All", more: (n) => `Show all ${n}`, cat: { NBA: "NBA", Rockets: "Rockets", "Türkiye": "Türkiye", Pace: "Pace" },
     hPhotos: "Photos", photoBy: "Photo", hShare: "Take the game with you", shareSub: "Pick any game at the top of the page. The card follows your choice.", dl45: "Save as post", dl916: "Save as story", cardAlt: "Share card preview",
     foot: (u) => `Box scores: ESPN public data, checked several times a day. Last checked ${u}. Anything the source does not provide is shown as a dash. Unofficial fan project, not affiliated with the NBA or the Houston Rockets.`,
-    fHeritage: "Heritage", fHumanity: "Humanity", fStatus: "Status", fControl: "Control center", err: "The statistics could not be loaded. Reload the page to try again.", title: "Alperen Şengün — 2026–27 season, game by game",
+    fHeritage: "Legends", fHumanity: "Humanity", fStatus: "Status", fControl: "Control center", err: "The statistics could not be loaded. Reload the page to try again.", title: "Alperen Şengün — 2026–27 season, game by game",
   },
   tr: {
-    skip: "Sezona geç", nSeason: "Sezon", nMiles: "Eşikler", nCompare: "Kıyas", nCareer: "Kariyer", nRecords: "Rekorlar",
+    skip: "Sezona geç", nSeason: "Sezon", nMiles: "Eşikler", nCompare: "Kıyas", nCareer: "Kariyer", nRecords: "Rekorlar", nLegends: "Efsaneler", hLegends: "Ondan önceki efsaneler", legSub: "Rockets’ın büyükleri, Türk basketbolunun öncüleri ve oyununun izini taşıdığı yıldızlar.", legMore: "Efsaneler sayfasının tamamını aç",
     pts: "Sayı", reb: "Ribaund", ast: "Asist", stripHint: "Her çubuk bir maç. Dokun ya da üzerinde kaydır.",
     win: "Galibiyet", loss: "Mağlubiyet", home: "iç saha", away: "deplasman", dnp: "Oynamadı", min: "dk", fg: "şut", avg: "ortalama",
     dd: "Double-double", td: "Triple-double", next: "Sıradaki maç", d: "gün", h: "saat", m: "dakika", started: "Maç başladı. İstatistikler maçtan sonra burada olacak.",
@@ -36,13 +36,13 @@ const T = {
     season: "Sezon", games: "Maç", hRecords: (n) => `${n} rekor`, all: "Hepsi", more: (n) => `${n} rekorun hepsini göster`, cat: { NBA: "NBA", Rockets: "Rockets", "Türkiye": "Türkiye", Pace: "Tempo" },
     hPhotos: "Fotoğraflar", photoBy: "Fotoğraf", hShare: "Maçı yanında götür", shareSub: "Sayfanın başından istediğin maçı seç, kart ona göre değişir.", dl45: "Gönderi olarak kaydet", dl916: "Hikâye olarak kaydet", cardAlt: "Paylaşım kartı önizlemesi",
     foot: (u) => `Maç istatistikleri: ESPN açık verisi, günde birkaç kez kontrol edilir. Son kontrol ${u}. Kaynağın vermediği değerler çizgiyle gösterilir. Resmî olmayan bir taraftar projesidir, NBA veya Houston Rockets ile bağlantısı yoktur.`,
-    fHeritage: "Miras", fHumanity: "İnsanlık", fStatus: "Durum", fControl: "Kontrol merkezi", err: "İstatistikler yüklenemedi. Tekrar denemek için sayfayı yenile.", title: "Alperen Şengün — 2026–27 sezonu, maç maç",
+    fHeritage: "Efsaneler", fHumanity: "İnsanlık", fStatus: "Durum", fControl: "Kontrol merkezi", err: "İstatistikler yüklenemedi. Tekrar denemek için sayfayı yenile.", title: "Alperen Şengün — 2026–27 sezonu, maç maç",
   },
 };
 
 let lang = store.get("as_lang");
 if (!T[lang]) lang = /^tr/i.test(navigator.language || "") ? "tr" : "en";
-let t = T[lang], S, sched = [], recTr = {}, photos = [], stat = {}, games = [], sel = 0, metric = "pts", per = "pg", cat = "all", allRecs = false;
+let t = T[lang], S, sched = [], recTr = {}, photos = [], legends = [], stat = {}, games = [], sel = 0, metric = "pts", per = "pg", cat = "all", allRecs = false;
 
 const loc = () => (lang === "tr" ? "tr-TR" : "en-GB");
 const num = (v, d) => (v == null || Number.isNaN(v) ? "—" : Number(v).toLocaleString(loc(), d == null ? {} : { minimumFractionDigits: d, maximumFractionDigits: d }));
@@ -174,6 +174,11 @@ function drawPhotos() {
   $("#photoList").innerHTML = ok.map((p) => `<figure><img src="${esc(p.src)}" alt="${esc((lang === "tr" && p.alt_tr) || p.alt || S.player.name)}" loading="lazy"><figcaption>${t.photoBy}: <a href="${esc(p.source_url)}">${esc(p.author)}</a>, <a href="${esc(p.license_url || p.source_url)}">${esc(p.license)}</a></figcaption></figure>`).join("");
 }
 
+function drawLegends() {
+  $("#legends").hidden = !legends.length;
+  $("#legs").innerHTML = legends.map((l) => `<li><time>${esc(lang === "tr" ? l.era.replace("Present", "günümüz") : l.era)}</time><b>${esc(l.name)}</b>${esc(l["highlights_" + lang] || l.highlights_en)}</li>`).join("");
+}
+
 function drawCard(cv, W, H) {
   const g = games[sel], x = cv.getContext("2d"), F = (w, s, st = "normal") => { x.font = `${w} ${s}px Archivo, sans-serif`; try { x.fontStretch = st; } catch { /* older browsers */ } };
   cv.width = W; cv.height = H; const P = 84, story = H > 1600, top = story ? 300 : 96;
@@ -205,7 +210,7 @@ function render() {
   document.querySelectorAll("#lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === lang));
   if (!S) return;
   const setM = (k) => { metric = k; seg($("#metric"), ["pts", "reb", "ast"].map((m) => [m, t[m]]), metric, setM); drawStrip(); drawGame(); };
-  setM(metric); nextKey = ""; drawNext(); drawSeason(); drawMiles(); drawCompare(); drawCareer(); drawRecords(); drawPhotos();
+  setM(metric); nextKey = ""; drawNext(); drawSeason(); drawMiles(); drawCompare(); drawCareer(); drawRecords(); drawLegends(); drawPhotos();
   $("#foot").textContent = t.foot(stat.last_successful_update ? new Date(stat.last_successful_update).toLocaleString(loc(), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "—");
 }
 $("#lang").onclick = (e) => { const b = e.target.closest("button"); if (b) { lang = b.dataset.l; store.set("as_lang", lang); render(); } };
@@ -215,9 +220,9 @@ $("#dl916").onclick = () => save(1080, 1920);
 render();
 
 const load = (u, d) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(u)))).catch((e) => { if (d === undefined) throw e; return d; });
-Promise.all([load("data/stats.json"), load("data/schedule.json", { games: [] }), load("data/records_tr.json", {}), load("data/update_status.json", {}), load("data/photos.json", { photos: [] })])
-  .then(([s, c, r, u, p]) => {
-    S = s; sched = c.games || []; recTr = r; stat = u; photos = p.photos || [];
+Promise.all([load("data/stats.json"), load("data/schedule.json", { games: [] }), load("data/records_tr.json", {}), load("data/update_status.json", {}), load("data/photos.json", { photos: [] }), load("data/lineage.json", { legends: [] })])
+  .then(([s, c, r, u, p, l]) => {
+    S = s; sched = c.games || []; recTr = r; stat = u; photos = p.photos || []; legends = l.legends || [];
     games = [...s.recent_games].sort((a, b) => a.date.localeCompare(b.date));
     sel = games.length - 1; while (sel > 0 && games[sel].dnp) sel--;
     render(); bindStrip(); setInterval(drawNext, 15e3);
