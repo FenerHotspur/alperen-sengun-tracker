@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh data/schedule.json (upcoming Rockets games) from ESPN's public team schedule.
+"""Refresh data/schedule.json (upcoming Rockets games) from the NBA's public schedule file, with ESPN as backup.
 
 Keeps the stored file on any network or parse error, and never writes an empty list over
 known games. Times are UTC; the page converts them to the visitor's own time zone.
@@ -15,7 +15,32 @@ from update_stats import ROOT, atomic_write_json, fetch_json
 
 PATH = ROOT / "data" / "schedule.json"
 URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/hou/schedule"
+NBA_URL = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
 TEAM = "HOU"
+
+
+def parse_nba(payload: dict[str, Any], now: dt.datetime) -> list[dict[str, Any]]:
+    games: dict[str, dict[str, Any]] = {}
+    for day in payload["leagueSchedule"]["gameDates"]:
+        for g in day.get("games", []):
+            home, away = g.get("homeTeam") or {}, g.get("awayTeam") or {}
+            if TEAM not in (home.get("teamTricode"), away.get("teamTricode")) or not g.get("gameDateTimeUTC"):
+                continue
+            tip = dt.datetime.fromisoformat(g["gameDateTimeUTC"].replace("Z", "+00:00"))
+            is_home = home.get("teamTricode") == TEAM
+            opp = away if is_home else home
+            if tip < now - dt.timedelta(hours=4) or not opp.get("teamName"):
+                continue
+            row = {
+                "tipoff": tip.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "opponent": f"{opp.get('teamCity', '')} {opp['teamName']}".strip(),
+                "abbr": opp.get("teamTricode", ""),
+                "home": is_home,
+            }
+            if "TBD" in str(g.get("gameStatusText", "")).upper():
+                row["time_tbd"] = True
+            games[row["tipoff"]] = row
+    return [games[k] for k in sorted(games)]
 
 
 def parse_schedule(payload: dict[str, Any], now: dt.datetime) -> list[dict[str, Any]]:
@@ -48,16 +73,21 @@ def parse_schedule(payload: dict[str, Any], now: dt.datetime) -> list[dict[str, 
 def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
     stored = json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {"games": []}
-    try:
-        games = parse_schedule(fetch_json(URL), now)
-        if not games:
-            raise ValueError("no upcoming games in payload")
-    except Exception as exc:  # keep the last good file
-        print(f"Schedule not refreshed ({exc}); keeping {len(stored['games'])} stored games.")
+    games: list[dict[str, Any]] = []
+    source = ""
+    for source, url, parse in (("NBA public schedule", NBA_URL, parse_nba), ("ESPN public team schedule", URL, parse_schedule)):
+        try:
+            games = parse(fetch_json(url), now)
+        except Exception as exc:  # try the next source, then keep the last good file
+            print(f"{source}: {exc}")
+        if games:
+            break
+    if not games:
+        print(f"Schedule not refreshed; keeping {len(stored['games'])} stored games.")
         return 0
     if games != stored["games"]:
-        atomic_write_json(PATH, {"source": "ESPN public team schedule", "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games})
-    print(f"{len(games)} upcoming games.")
+        atomic_write_json(PATH, {"source": source, "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games})
+    print(f"{len(games)} upcoming games from {source}.")
     return 0
 
 

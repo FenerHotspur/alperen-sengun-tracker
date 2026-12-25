@@ -18,4 +18,4 @@ Every statistic, historical claim, and profile in this repository must come from
 - **Changed external page URLs:** Flagged during periodic audits; update the `source_url` only after checking the new canonical HTTPS link.
 
 ## Schedule
-- `data/schedule.json`: ESPN public team schedule, tip-off in UTC. On any fetch error the stored file is kept.
+- `data/schedule.json`: NBA public schedule file, with the ESPN team schedule as backup (ESPN answered 403 to GitHub Actions on 2026-12-25). Tip-off in UTC. On any fetch error the stored file is kept.
