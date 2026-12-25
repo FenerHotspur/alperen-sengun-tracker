@@ -9,7 +9,7 @@
     "draft": "2021 NBA Draft — Round 1, Pick 16",
     "contract": "5-year, $185M extension (signed Oct 21, 2024)",
     "all_star": "2× NBA All-Star (2025, 2026)",
-    "triple_doubles_nba": 15
+    "triple_doubles_nba": 16
   },
   "last_updated": "2026-12-24",
   "current_season": {
@@ -30,19 +30,9 @@
     "ast_total": 199,
     "min_total": 895,
     "tov_pg": 2.8,
-    "oreb_pg": 3.0,
-    "dreb_pg": 5.76,
-    "oreb_total": 75,
-    "dreb_total": 144,
     "stl_total": 24,
     "blk_total": 21,
     "tov_total": 75,
-    "pf_total": 77,
-    "tech_fouls": 2,
-    "plus_minus_total": 249,
-    "plus_minus_pg": 9.96,
-    "efficiency_total": 727,
-    "eff_per_game": 29.1,
     "fgm": 231,
     "fga": 410,
     "two_pm": 206,
@@ -55,8 +45,8 @@
     "efg_pct": 59.4,
     "ts_pct": 62.9,
     "ast_to_ratio": 2.65,
-    "double_doubles": null,
-    "triple_doubles_season": null
+    "double_doubles": 15,
+    "triple_doubles_season": 4
   },
   "seasons": [
     {
@@ -293,16 +283,16 @@
   "data_source": "ESPN Public NBA API (/stats + /gamelog, athlete #4871144) & Google Sports Data baseline",
   "career_totals_nba": {
     "seasons": 6,
-    "gp": 383,
+    "gp": 385,
     "gs": 321,
-    "pts": 6604,
-    "reb": 3305,
-    "ast": 1790,
-    "stl": 396,
-    "blk": 342,
-    "minutes": 11325,
-    "triple_doubles": 15,
-    "source": "Sum of verified Google Sports Data 2021–22 to 2026–27 NBA regular-season totals"
+    "pts": 6657,
+    "reb": 3326,
+    "ast": 1804,
+    "stl": 398,
+    "blk": 343,
+    "minutes": 11393,
+    "triple_doubles": 16,
+    "source": "Completed seasons through 2025–26 + 2026–27 game log"
   },
   "recent_games": [
     {
@@ -1198,19 +1188,19 @@
     {
       "name": "Alperen Şengün",
       "team": "Houston Rockets",
-      "gp": 25,
-      "mpg": 33.0,
-      "ppg": 22.2,
-      "rpg": 8.8,
+      "gp": 27,
+      "mpg": 33.1,
+      "ppg": 22.5,
+      "rpg": 8.9,
       "apg": 7.4,
       "spg": 0.9,
       "bpg": 0.8,
       "tov": 2.8,
-      "fg_pct": 56.6,
-      "tp_pct": 40.0,
-      "ft_pct": 71.8,
-      "ts_pct": 62.8,
-      "source": "Google Sports Data (Dec 20, 2026)"
+      "fg_pct": 56.3,
+      "tp_pct": 41.7,
+      "ft_pct": 72.9,
+      "ts_pct": 62.9,
+      "source": "ESPN game log"
     },
     {
       "name": "Nikola Jokić",
@@ -1353,74 +1343,29 @@
       "detail": "Named a 2× NBA All-Star (Feb 2026) and passed Hakeem Olajuwon for #2 all-time in Rockets triple-doubles with his 15th (Nov 26, 2026)."
     }
   ],
-  "player_card_estimate": {
-    "overall": 91,
-    "label": "Project Estimate · Not NBA 2K",
-    "attributes": [
-      {
-        "code": "SCO",
-        "name": "Scoring",
-        "val": 89,
-        "note": "22.2 PPG on 56.6% FG & 40.0% 3P (2026–27)."
-      },
-      {
-        "code": "PLY",
-        "name": "Playmaking",
-        "val": 94,
-        "note": "7.4 APG & 2.68 AST/TO as an offensive hub center."
-      },
-      {
-        "code": "REB",
-        "name": "Rebounding",
-        "val": 87,
-        "note": "8.8 RPG including 3.0 offensive rebounds/game."
-      },
-      {
-        "code": "PAS",
-        "name": "Passing",
-        "val": 93,
-        "note": "185 assists in 25 GP; 11-AST games vs. CHI, LAC, PHX."
-      },
-      {
-        "code": "PST",
-        "name": "Post Play",
-        "val": 92,
-        "note": "59.5% 2P FG% on 12.8 two-point attempts per game."
-      },
-      {
-        "code": "IQ",
-        "name": "Basketball IQ",
-        "val": 93,
-        "note": "+9.96 +/- per game (+249 total) across 25 starts."
-      },
-      {
-        "code": "DEF",
-        "name": "Defense",
-        "val": 81,
-        "note": "0.88 SPG, 0.80 BPG; rim protection & positioning."
-      }
-    ],
-    "methodology": "Independent composite index derived from verified 2026–27 box-score efficiency, playmaking volume, and +/- impact. Provided strictly as an editorial estimate — not an official NBA or NBA 2K rating."
+  "career_base": {
+    "through": "2025–26",
+    "gp": 358,
+    "gs": 296,
+    "pts": 6049,
+    "reb": 3086,
+    "ast": 1605,
+    "stl": 374,
+    "blk": 322,
+    "minutes": 10498,
+    "triple_doubles": 12,
+    "season_in_progress": "2026–27"
   },
-  "shot_chart_meta": {
-    "available": false,
-    "reason": "Exact X/Y shot-location coordinates are not supplied by the free public data endpoints (ESPN Athlete Stats / Google Sports Data). No fictional shot dots are generated.",
-    "verified_zone_summary": [
-      {
-        "zone": "Two-Point Attempts",
-        "stat": "191 / 321 (59.5%)",
-        "note": "Core interior & mid-range volume across 25 games."
-      },
-      {
-        "zone": "Three-Point Attempts",
-        "stat": "22 / 55 (40.0%)",
-        "note": "Career-best perimeter efficiency in 2026–27."
-      },
-      {
-        "zone": "Free Throws",
-        "stat": "107 FTM (71.8%)",
-        "note": "4.28 free throws made per game."
-      }
-    ]
+  "season_totals_last": {
+    "season": "2026–27",
+    "gp": 27,
+    "gs": 25,
+    "pts": 608,
+    "reb": 240,
+    "ast": 199,
+    "stl": 24,
+    "blk": 21,
+    "minutes": 895,
+    "triple_doubles": 4
   }
 }

@@ -1,0 +1,96 @@
+{
+  "source": "Sportradar schedule feed",
+  "updated": "2026-12-25T15:45:00Z",
+  "games": [
+    {
+      "tipoff": "2026-12-27T20:30:00Z",
+      "opponent": "Oklahoma City Thunder",
+      "abbr": "OKC",
+      "home": true
+    },
+    {
+      "tipoff": "2026-12-30T03:30:00Z",
+      "opponent": "Los Angeles Lakers",
+      "abbr": "LAL",
+      "home": false
+    },
+    {
+      "tipoff": "2026-12-31T03:00:00Z",
+      "opponent": "Golden State Warriors",
+      "abbr": "GSW",
+      "home": false
+    },
+    {
+      "tipoff": "2027-01-02T01:30:00Z",
+      "opponent": "Dallas Mavericks",
+      "abbr": "DAL",
+      "home": true
+    },
+    {
+      "tipoff": "2027-01-04T00:00:00Z",
+      "opponent": "Cleveland Cavaliers",
+      "abbr": "CLE",
+      "home": true
+    },
+    {
+      "tipoff": "2027-01-06T01:00:00Z",
+      "opponent": "Minnesota Timberwolves",
+      "abbr": "MIN",
+      "home": true
+    },
+    {
+      "tipoff": "2027-01-08T01:30:00Z",
+      "opponent": "Memphis Grizzlies",
+      "abbr": "MEM",
+      "home": true
+    },
+    {
+      "tipoff": "2027-01-09T23:00:00Z",
+      "opponent": "Brooklyn Nets",
+      "abbr": "BKN",
+      "home": false
+    },
+    {
+      "tipoff": "2027-01-12T00:30:00Z",
+      "opponent": "Boston Celtics",
+      "abbr": "BOS",
+      "home": false
+    },
+    {
+      "tipoff": "2027-01-14T02:30:00Z",
+      "opponent": "Oklahoma City Thunder",
+      "abbr": "OKC",
+      "home": false
+    },
+    {
+      "tipoff": "2027-01-16T01:30:00Z",
+      "opponent": "Washington Wizards",
+      "abbr": "WAS",
+      "home": true
+    },
+    {
+      "tipoff": "2027-01-17T01:30:00Z",
+      "opponent": "Detroit Pistons",
+      "abbr": "DET",
+      "home": true
+    },
+    {
+      "tipoff": "2027-01-19T00:30:00Z",
+      "opponent": "Memphis Grizzlies",
+      "abbr": "MEM",
+      "home": false
+    },
+    {
+      "tipoff": "2027-01-21T01:00:00Z",
+      "opponent": "Minnesota Timberwolves",
+      "abbr": "MIN",
+      "home": false
+    },
+    {
+      "tipoff": "2027-01-23T00:00:00Z",
+      "opponent": "Charlotte Hornets",
+      "abbr": "CHA",
+      "home": false
+    }
+  ]
+}

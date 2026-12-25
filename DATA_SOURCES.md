@@ -16,3 +16,6 @@ Every statistic, historical claim, and profile in this repository must come from
 ## Failure Modes
 - **Upstream rate limits or downtime:** Handled by keeping the last verified `data/stats.json` intact.
 - **Changed external page URLs:** Flagged during periodic audits; update the `source_url` only after checking the new canonical HTTPS link.
+
+## Schedule
+- `data/schedule.json`: ESPN public team schedule, tip-off in UTC. On any fetch error the stored file is kept.

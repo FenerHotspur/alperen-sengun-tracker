@@ -405,6 +405,80 @@ def recompute_totals_from_gamelog(candidate: dict[str, Any], gamelog_games: list
         candidate["ast_to_ratio"] = round(ast_total / tov_total, 2)
 
 
+BOX_KEYS = ("pts", "reb", "ast", "stl", "blk")
+PREV_THROUGH = "2025–26"
+
+
+def count_tens(game: dict[str, Any]) -> int:
+    return sum(1 for k in BOX_KEYS if (game.get(k) or 0) >= 10)
+
+
+def derive_from_gamelog(data: dict[str, Any]) -> None:
+    """Recompute every figure that follows from the game log, so nothing can lag behind it.
+
+    Covers season double-/triple-doubles, career totals and the Şengün row of the comparison.
+    `career_base` holds the totals of all completed seasons. It is taken once from the verified
+    career totals minus the season totals of the same games, then rolled forward on a new season.
+    """
+    cs = data["current_season"]
+    season = normalize_season_label(cs.get("season", ""))
+    played = [g for g in data.get("recent_games", []) if not g.get("dnp") and (g.get("min") or 0) > 0]
+    gp = int(cs.get("gp") or 0)
+    if not played or len(played) != gp:
+        print(f"Derive skipped: {len(played)} logged games vs {gp} GP.")
+        return
+
+    totals = {"gp": gp, "gs": int(cs.get("gs") or 0), "pts": cs["pts_total"], "reb": cs["reb_total"],
+              "ast": cs["ast_total"], "stl": cs["stl_total"], "blk": cs["blk_total"], "minutes": cs["min_total"]}
+    season_dd = sum(1 for g in played if count_tens(g) >= 2)
+    season_td = sum(1 for g in played if count_tens(g) >= 3)
+    career = data["career_totals_nba"]
+    base = data.get("career_base")
+
+    if base is None:
+        # Verified career totals were captured after the first career.gp - 358 games of 2026–27
+        done = sum(int(s["gp"]) for s in data["seasons"] if normalize_season_label(s["season"]) != season)
+        first = sorted(played, key=lambda g: g["date"])[: int(career["gp"]) - done]
+        base = {"through": PREV_THROUGH, "gp": done, "gs": int(career["gs"]) - len(first)}
+        for k in BOX_KEYS:
+            base[k] = int(career[k]) - sum(g[k] or 0 for g in first)
+        base["minutes"] = int(career["minutes"]) - sum(g["min"] for g in first)
+        # The verified record of 2026-11-26 is his 15th NBA triple-double
+        base["triple_doubles"] = 15 - sum(1 for g in played if count_tens(g) >= 3 and g["date"] <= "2026-11-26")
+        base["season_in_progress"] = season
+    elif base.get("season_in_progress") != season:
+        last = data.get("season_totals_last") or {}
+        if last.get("season") != base.get("season_in_progress"):
+            print("Derive skipped: previous season totals missing.")
+            return
+        for k in ("gp", "gs", *BOX_KEYS, "minutes", "triple_doubles"):
+            base[k] += last[k]
+        base["through"], base["season_in_progress"] = last["season"], season
+    data["career_base"] = base
+
+    cs["double_doubles"], cs["triple_doubles_season"] = season_dd, season_td
+    data["season_totals_last"] = {"season": season, **totals, "triple_doubles": season_td}
+    for k, v in totals.items():
+        career[k] = base[k] + v
+    career["triple_doubles"] = base["triple_doubles"] + season_td
+    career["seasons"] = len(data["seasons"])
+    career["source"] = f"Completed seasons through {base['through']} + {season} game log"
+    data["player"]["triple_doubles_nba"] = career["triple_doubles"]
+    # Figures no automated source refreshes: drop them instead of publishing stale values
+    for k in ("plus_minus_total", "plus_minus_pg", "oreb_pg", "dreb_pg", "oreb_total", "dreb_total",
+              "efficiency_total", "eff_per_game", "pf_total", "tech_fouls"):
+        cs.pop(k, None)
+    data.pop("player_card_estimate", None)
+    data.pop("shot_chart_meta", None)
+
+    for row in data.get("comparison_players", []):
+        if row.get("name") == data["player"]["name"]:
+            for k in ("gp", "mpg", "ppg", "rpg", "apg", "spg", "bpg", "fg_pct", "tp_pct", "ft_pct", "ts_pct"):
+                row[k] = cs.get(k)
+            row["tov"] = cs.get("tov_pg")
+            row["source"] = "ESPN game log"
+
+
 def append_log(entry: dict[str, Any]) -> None:
     try:
         logs = json.loads(LOG_PATH.read_text(encoding="utf-8")) if LOG_PATH.exists() else []
@@ -424,6 +498,14 @@ def main() -> int:
     original = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     validate_stats_schema(original)
     working = copy.deepcopy(original)
+
+    if "--derive-only" in sys.argv:
+        derive_from_gamelog(working)
+        validate_stats_schema(working)
+        if working != original:
+            atomic_write_json(DATA_PATH, working)
+        print("Derived figures recomputed from the stored game log.")
+        return 0
 
     prev_status: dict[str, Any] = {}
     if STATUS_PATH.exists():
@@ -537,12 +619,14 @@ def main() -> int:
                 if k in candidate:
                     seasons[-1][k] = candidate[k]
 
+        derive_from_gamelog(working)
         validate_stats_schema(working)
 
         data_changed = (
             working["current_season"] != original["current_season"]
             or working.get("recent_games") != original.get("recent_games")
             or working.get("seasons") != original.get("seasons")
+            or working.get("career_totals_nba") != original.get("career_totals_nba")
         )
 
         if data_changed:

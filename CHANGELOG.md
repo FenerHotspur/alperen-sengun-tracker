@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — New dashboard and derived career figures
+- Rewrote `index.html` (with `assets/app.css`, `assets/app.js`): game-by-game season strip, next-game countdown with calendar file, milestones, comparison, career, records and a downloadable share card, in EN/TR with light and dark modes.
+- `scripts/update_stats.py`: season and career totals, double-doubles and triple-doubles are now derived from the game log (`derive_from_gamelog`, `--derive-only`). They had stopped at 25 games and 15 career triple-doubles.
+- Added `scripts/update_schedule.py` and `data/schedule.json` (upcoming games, UTC tip-off), refreshed by `update-stats.yml`.
+- Added `data/records_tr.json` (Turkish record texts keyed by the English title) and `data/photos.json` (empty slot for licensed photos).
+- Removed the estimated player card rating, the empty shot chart and season figures that no source refreshes (plus/minus, offensive and defensive rebounds, efficiency).
+
 ## 2026-12-20 — Lifetime Autonomous System Layer
 - Added `scripts/health_audit.py` (JSON/HTML link integrity, live site probes, severity classification, `HEALTH_STATUS.json`, `MAINTENANCE_LOG.md`).
 - Added `scripts/self_heal.py` (SHA-256 `data/backup_manifest.json` snapshot/verify + simulated corruption & rollback test).
