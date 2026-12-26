@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T16:36:24Z",
-  "utc_date": "2026-12-25",
-  "utc_day_of_year": 359,
+  "generated_at": "2026-12-26T15:42:24Z",
+  "utc_date": "2026-12-26",
+  "utc_day_of_year": 360,
   "source_policy": "Derived solely from verified repository archives (data/humanity_archive.json and data/stats.json). No fabricated live stats.",
   "forgotten_legend_of_the_day": {
-    "id": "toni-kukoc",
-    "name": "Toni Kukoč",
-    "collection": "before-their-time",
-    "period": "1985–2006",
-    "role": "Point Forward",
-    "source_url": "https://www.hoophall.com/hall-of-famers/toni-kukoc/",
-    "why_en": "Long before modern stretch-fours and point-forwards became standard, Kukoč proved height never limits creativity.",
-    "why_tr": "Modern şutör uzunlar standartlaşmadan önce Kukoč, boyun yaratıcılığı asla sınırlamadığını kanıtladı."
+    "id": "earl-lloyd",
+    "name": "Earl Lloyd",
+    "collection": "forgotten-legends",
+    "period": "1950–1960",
+    "role": "Forward · Pioneer",
+    "source_url": "https://www.hoophall.com/hall-of-famers/earl-lloyd/",
+    "why_en": "Often overshadowed by later icons, Lloyd opened the NBA floor to generations of players while carrying himself with quiet dignity through intense discrimination.",
+    "why_tr": "Sonraki yıldızların gölgesinde kalsa da Lloyd, yoğun ayrımcılığa karşı sakin onuruyla NBA sahasının kapılarını nesillere açtı."
   },
   "history_milestone_of_the_day": {
-    "year": "2020s",
-    "en": "The playmaking center era flourishes globally through Jokić, Sabonis, and Alperen Şengün.",
-    "tr": "Oyun kurucu pivot çağı Jokić, Sabonis ve Alperen Şengün ile küresel ölçekte zirveye ulaşıyor."
+    "year": "1891",
+    "en": "James Naismith writes the 13 original rules of basketball in Springfield, Massachusetts.",
+    "tr": "James Naismith, Springfield'de basketbolun 13 özgün kuralını yazdı."
   },
   "alperen_latest_verified": {
     "stats_updated_at": "2026-12-24",
