@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T15:42:24Z",
-  "utc_date": "2026-12-26",
-  "utc_day_of_year": 360,
+  "generated_at": "2026-12-27T16:11:46Z",
+  "utc_date": "2026-12-27",
+  "utc_day_of_year": 361,
   "source_policy": "Derived solely from verified repository archives (data/humanity_archive.json and data/stats.json). No fabricated live stats.",
   "forgotten_legend_of_the_day": {
-    "id": "earl-lloyd",
-    "name": "Earl Lloyd",
-    "collection": "forgotten-legends",
-    "period": "1950–1960",
-    "role": "Forward · Pioneer",
-    "source_url": "https://www.hoophall.com/hall-of-famers/earl-lloyd/",
-    "why_en": "Often overshadowed by later icons, Lloyd opened the NBA floor to generations of players while carrying himself with quiet dignity through intense discrimination.",
-    "why_tr": "Sonraki yıldızların gölgesinde kalsa da Lloyd, yoğun ayrımcılığa karşı sakin onuruyla NBA sahasının kapılarını nesillere açtı."
+    "id": "oscar-schmidt",
+    "name": "Oscar Schmidt",
+    "collection": "beyond-nba",
+    "period": "1974–2003",
+    "role": "Forward · Scorer",
+    "source_url": "https://www.hoophall.com/hall-of-famers/oscar-schmidt/",
+    "why_en": "Proof that basketball greatness is global and never measured solely by NBA box scores.",
+    "why_tr": "Basketbol büyüklüğünün küresel olduğunun ve yalnızca NBA istatistikleriyle ölçülemeyeceğinin kanıtı."
   },
   "history_milestone_of_the_day": {
-    "year": "1891",
-    "en": "James Naismith writes the 13 original rules of basketball in Springfield, Massachusetts.",
-    "tr": "James Naismith, Springfield'de basketbolun 13 özgün kuralını yazdı."
+    "year": "1892",
+    "en": "Senda Berenson adapts basketball for women at Smith College, founding women's collegiate play.",
+    "tr": "Senda Berenson, Smith College'da kadın basketbolunu başlattı."
   },
   "alperen_latest_verified": {
     "stats_updated_at": "2026-12-24",
