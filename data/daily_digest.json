@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T17:13:06Z",
-  "utc_date": "2026-12-31",
-  "utc_day_of_year": 365,
+  "generated_at": "2027-01-01T17:25:26Z",
+  "utc_date": "2027-01-01",
+  "utc_day_of_year": 1,
   "source_policy": "Derived solely from verified repository archives (data/humanity_archive.json and data/stats.json). No fabricated live stats.",
   "forgotten_legend_of_the_day": {
-    "id": "james-naismith",
-    "name": "James Naismith",
-    "collection": "architects",
-    "period": "1891–1939",
-    "role": "Inventor · Educator",
-    "source_url": "https://www.hoophall.com/hall-of-famers/james-naismith/",
-    "why_en": "Every passing lane, pick-and-roll, and buzzer-beater traces back to one teacher solving a winter classroom problem.",
-    "why_tr": "Bugünkü her pas koridoru, ikili oyun ve son saniye basketi bir öğretmenin kış çözümüyle başladı."
+    "id": "oscar-schmidt",
+    "name": "Oscar Schmidt",
+    "collection": "beyond-nba",
+    "period": "1974–2003",
+    "role": "Forward · Scorer",
+    "source_url": "https://www.hoophall.com/hall-of-famers/oscar-schmidt/",
+    "why_en": "Proof that basketball greatness is global and never measured solely by NBA box scores.",
+    "why_tr": "Basketbol büyüklüğünün küresel olduğunun ve yalnızca NBA istatistikleriyle ölçülemeyeceğinin kanıtı."
   },
   "history_milestone_of_the_day": {
-    "year": "1954",
-    "en": "The 24-second shot clock revolutionizes game tempo and offense.",
-    "tr": "24 saniyelik hücum süresi oyun temposunda devrim yarattı."
+    "year": "1892",
+    "en": "Senda Berenson adapts basketball for women at Smith College, founding women's collegiate play.",
+    "tr": "Senda Berenson, Smith College'da kadın basketbolunu başlattı."
   },
   "alperen_latest_verified": {
     "stats_updated_at": "2026-12-31",
