@@ -1,5 +1,12 @@
 [
   {
+    "timestamp": "2027-01-01T16:10:22Z",
+    "status": "unchanged",
+    "games_processed": 30,
+    "new_records": 0,
+    "message": "ESPN sync (healthy): 30 GP, 30 gamelog entries, +0 new, 0 enriched."
+  },
+  {
     "timestamp": "2027-01-01T14:48:00Z",
     "status": "unchanged",
     "games_processed": 30,
@@ -201,12 +208,5 @@
     "games_processed": 27,
     "new_records": 1,
     "message": "ESPN sync (healthy): 27 GP, 27 gamelog entries, +1 new, 0 enriched."
-  },
-  {
-    "timestamp": "2026-12-23T15:48:46Z",
-    "status": "unchanged",
-    "games_processed": 26,
-    "new_records": 0,
-    "message": "ESPN sync (healthy): 26 GP, 26 gamelog entries, +0 new, 0 enriched."
   }
 ]
